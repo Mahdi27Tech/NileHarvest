@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+{% block title %}NileHarvest UG — Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block head %}
+<style>
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,var(--soil) 0%,var(--earth) 50%,#2A6B2A 100%);
+  border-radius:18px;padding:36px 40px;color:#fff;
+  position:relative;overflow:hidden;margin-bottom:22px;
+}
+.hero::before{
+  content:'';position:absolute;right:-80px;top:-80px;
+  width:300px;height:300px;background:rgba(212,160,23,.1);border-radius:50%;
+}
+.hero-em{position:absolute;right:44px;top:50%;transform:translateY(-50%);font-size:96px;opacity:.2;}
+.hero-tag{
+  display:inline-block;background:var(--harvest);color:var(--soil);
+  font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;
+}
+.hero-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;line-height:1.15;margin-bottom:10px;}
+.hero-sub{font-size:13px;opacity:.72;max-width:420px;line-height:1.65;}
+.hero-acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;}
+.hero-btn{
+  background:var(--harvest);color:var(--soil);border:none;border-radius:10px;
+  padding:11px 20px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s;
+}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(212,160,23,.4);}
+.hero-btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);}
+.hero-btn.ghost:hover{background:rgba(255,255,255,.24);}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.stat{
+  background:#fff;border-radius:14px;padding:20px;
+  position:relative;overflow:hidden;transition:transform .2s;
+  border:1px solid rgba(0,0,0,.05);cursor:default;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.08);}
+.sv{font-family:'Space Mono',sans-serif;font-size:28px;font-weight:700;line-height:1;margin-bottom:3px;}
+.sl{font-size:11px;color:var(--muted);font-weight:500;}
+.st{font-size:10px;font-weight:600;margin-top:8px;}
+.sbg{position:absolute;right:-12px;bottom:-10px;font-size:66px;opacity:.055;}
+
+/* ── FEATURE STRIP ── */
+.features{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;margin-bottom:22px;
+}
+.feat{
+  background:#fff;border-radius:13px;padding:18px 14px;text-align:center;
+  border:1px solid rgba(0,0,0,.05);transition:all .2s;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.feat:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.08);border-color:var(--harvest);}
+.feat-icon{font-size:28px;}
+.feat-name{font-size:12px;font-weight:700;color:var(--soil);}
+.feat-desc{font-size:10px;color:var(--muted);line-height:1.4;}
+
+/* ── MAIN GRID ── */
+.dash-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:start;}
+.sidebar-col{display:flex;flex-direction:column;gap:14px;}
+
+/* ── QUICK ACTIONS ── */
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qa{
+  text-decoration:none;background:var(--mist);border-radius:11px;
+  padding:14px 10px;text-align:center;transition:all .2s;
+}
+.qa:hover{background:var(--sky);transform:translateY(-2px);}
+.qa-icon{font-size:22px;margin-bottom:4px;}
+.qa-lbl{font-size:10px;font-weight:700;color:var(--soil);}
+
+/* ── WEATHER MINI ── */
+.wx-card{
+  background:linear-gradient(135deg,#0277BD,#01579B);
+  color:#fff;border-radius:13px;padding:18px;border:none;
+}
+
+/* ── ALERT STRIP ── */
+.alert-strip{
+  background:linear-gradient(90deg,#B71C1C,var(--red));
+  border-radius:12px;padding:14px 18px;
+  display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;
+}
+.alert-strip a{
+  background:#fff;color:var(--red);border-radius:8px;
+  padding:7px 16px;font-size:12px;font-weight:700;text-decoration:none;
+  margin-left:auto;white-space:nowrap;flex-shrink:0;
+}
+
+/* ── FOOTER ── */
+.dash-footer{
+  margin-top:28px;padding-top:20px;
+  border-top:1px solid var(--mist);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;
+}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap;}
+.footer-links a{font-size:11px;color:var(--muted);text-decoration:none;font-weight:600;}
+.footer-links a:hover{color:var(--leaf);}
+.footer-copy{font-size:10px;color:var(--muted);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .stats{grid-template-columns:1fr 1fr;}
+  .features{grid-template-columns:1fr 1fr;}
+  .dash-grid{grid-template-columns:1fr;}
+  .sidebar-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+}
+@media(max-width:600px){
+  .hero{padding:24px 22px;}
+  .hero-title{font-size:24px;}
+  .hero-em{display:none;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .features{grid-template-columns:1fr 1fr;}
+  .sidebar-col{grid-template-columns:1fr;}
+  .qa-grid{grid-template-columns:repeat(3,1fr);}
+  .hero-acts{flex-direction:column;}
+  .hero-acts .hero-btn{justify-content:center;}
+  .dash-footer{flex-direction:column;align-items:flex-start;gap:8px;}
+  .content{padding:14px;}
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🇺🇬 Uganda's Agricultural Platform</div>
+  <div class="hero-title">Grow Smarter.<br>Sell Better.<br>Farm Together.</div>
+  <div class="hero-sub">Connect with vets, find buyers, share your yields and get AI-powered guidance — open to every Ugandan farmer, free forever.</div>
+  <div class="hero-acts">
+    <a href="/feed" class="hero-btn">📢 Community Feed</a>
+    <a href="/market" class="hero-btn ghost">🏪 Marketplace</a>
+    <a href="/prices" class="hero-btn ghost">📊 Price Trends</a>
+  </div>
+  <div class="hero-em">🌾</div>
+</div>
+
+<!-- PRICE TICKER -->
+<div class="ticker">
+  <div class="ticker-h">📈 LIVE MARKET PRICES — KAMPALA CENTRAL MARKET</div>
+  <div class="ticker-row">
+    <span class="ti"><span class="tc">Maize</span><span class="tp">UGX 850/kg</span><span class="tu">▲4.2%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Beans</span><span class="tp">UGX 2,100/kg</span><span class="td">▼1.8%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Coffee</span><span class="tp">UGX 12,500/kg</span><span class="tu">▲7.1%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Matoke</span><span class="tp">UGX 1,200/bunch</span><span class="tu">▲2.5%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Cassava</span><span class="tp">UGX 450/kg</span><span class="td">▼0.9%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Tomatoes</span><span class="tp">UGX 3,400/kg</span><span class="tu">▲12%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Groundnuts</span><span class="tp">UGX 3,800/kg</span><span class="tu">▲3.4%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Rice</span><span class="tp">UGX 2,600/kg</span><span class="td">▼0.5%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Maize</span><span class="tp">UGX 850/kg</span><span class="tu">▲4.2%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Beans</span><span class="tp">UGX 2,100/kg</span><span class="td">▼1.8%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Coffee</span><span class="tp">UGX 12,500/kg</span><span class="tu">▲7.1%</span></span><span class="ts">|</span>
+    <span class="ti"><span class="tc">Matoke</span><span class="tp">UGX 1,200/bunch</span><span class="tu">▲2.5%</span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div style="font-size:22px;margin-bottom:8px">👨‍🌾</div>
+    <div class="sv" style="color:var(--leaf)">{{ total_users }}</div>
+    <div class="sl">Farmers &amp; Experts</div>
+    <div class="st" style="color:var(--sprout)">▲ Growing daily</div>
+    <div class="sbg">👨‍🌾</div>
+  </div>
+  <div class="stat">
+    <div style="font-size:22px;margin-bottom:8px">📢</div>
+    <div class="sv" style="color:var(--harvest)">{{ total_posts }}</div>
+    <div class="sl">Community Posts</div>
+    <div class="st" style="color:var(--sprout)">Active community</div>
+    <div class="sbg">📢</div>
+  </div>
+  <div class="stat">
+    <div style="font-size:22px;margin-bottom:8px">🏪</div>
+    <div class="sv" style="color:var(--red)">{{ total_listings }}</div>
+    <div class="sl">Produce Listings</div>
+    <div class="st" style="color:var(--sprout)">Fresh today</div>
+    <div class="sbg">🏪</div>
+  </div>
+  <div class="stat">
+    <div style="font-size:22px;margin-bottom:8px">{{ w.emoji }}</div>
+    <div class="sv" style="color:var(--vet)">{{ w.temp }}°C</div>
+    <div class="sl">{{ w.desc }} · Kampala</div>
+    <div class="st" style="color:var(--muted)">💧 {{ w.humidity }}% humidity</div>
+    <div class="sbg">🌦️</div>
+  </div>
+</div>
+
+<!-- FEATURE HIGHLIGHTS -->
+<div class="features">
+  <a href="/market" class="feat">
+    <div class="feat-icon">⭐</div>
+    <div class="feat-name">Rated Sellers</div>
+    <div class="feat-desc">Review farmers before buying — trusted produce</div>
+  </a>
+  <a href="/market" class="feat">
+    <div class="feat-icon">📍</div>
+    <div class="feat-name">Find Near You</div>
+    <div class="feat-desc">Filter produce by district across all Uganda</div>
+  </a>
+  <a href="/prices" class="feat">
+    <div class="feat-icon">📊</div>
+    <div class="feat-name">Price Trends</div>
+    <div class="feat-desc">30-day historical charts — know when to sell</div>
+  </a>
+  <a href="/vets" class="feat">
+    <div class="feat-icon">🐄</div>
+    <div class="feat-name">Vet Network</div>
+    <div class="feat-desc">Message certified vets for livestock advice</div>
+  </a>
+</div>
+
+<!-- ECF ALERT -->
+<div class="alert-strip">
+  <div style="font-size:26px">🚨</div>
+  <div>
+    <div style="font-size:13px;font-weight:700;">Disease Alert — East Coast Fever (ECF)</div>
+    <div style="font-size:11px;opacity:.85;">Active in Iganga &amp; Jinja. Apply acaricides every 7 days. Contact a vet immediately if cattle show fever.</div>
+  </div>
+  <a href="/vets">Contact a Vet →</a>
+</div>
+
+<!-- MAIN DASH GRID -->
+<div class="dash-grid">
+
+  <!-- FEED COLUMN -->
+  <div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <h2 style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--soil)">Latest from Community</h2>
+      <a href="/feed" class="ca">See all →</a>
+    </div>
+    {% for post in posts %}
+    <div class="pc">
+      <div class="ph">
+        <div class="pav">{{ post.username[0] }}</div>
+        <div style="flex:1">
+          <div class="pn">{{ post.username }}{% if post.verified %} <span style="color:var(--vet);font-size:11px">✓</span>{% endif %}</div>
+          <div class="pm">{{ post.role }} · {{ post.created_at | time_ago }}</div>
+        </div>
+        <span class="tag {% if post.tag=='Veterinary' %}tb2{% elif post.tag=='Yields' %}tg{% elif post.tag=='Advice' %}ta{% else %}tt{% endif %}">{{ post.tag }}</span>
+      </div>
+      <div class="pb">{{ post.content[:180] }}{% if post.content|length > 180 %}…{% endif %}</div>
+      <div class="pact">
+        <span class="pa">❤️ {{ post.likes|length }}</span>
+        <span class="pa">💬 {{ post.comments|length }}</span>
+        <a href="/feed" class="pa">Read →</a>
+      </div>
+    </div>
+    {% endfor %}
+    <a href="/feed" class="btn btn-o" style="width:100%;justify-content:center;margin-top:4px;">View All Posts →</a>
+  </div>
+
+  <!-- SIDEBAR COLUMN -->
+  <div class="sidebar-col">
+
+    <!-- ACCOUNT CARD -->
+    <div class="card">
+      {% if user %}
+      <div style="text-align:center;padding:4px 0 12px;">
+        <div style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--sprout),var(--harvest));
+          display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 10px;overflow:hidden;color:#fff;font-weight:700;">
+          {% if user.avatar %}<img src="/uploads/{{ user.avatar }}" style="width:100%;height:100%;object-fit:cover;">{% else %}{{ user.username[0] }}{% endif %}
+        </div>
+        <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--soil)">{{ user.username }}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">{{ user.role }} · {{ user.district }}</div>
+        <div style="display:flex;gap:7px;justify-content:center;margin-top:13px;flex-wrap:wrap;">
+          <a href="/post/new" class="btn btn-p btn-sm">✏️ Post</a>
+          <a href="/market/list" class="btn btn-g btn-sm">🏪 List</a>
+          <a href="/profile" class="btn btn-o btn-sm">👤 Profile</a>
+        </div>
+      </div>
+      {% else %}
+      <div style="text-align:center;padding:4px 0 12px;">
+        <div style="font-size:42px;margin-bottom:10px">🌾</div>
+        <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--soil);margin-bottom:5px">Join NileHarvest</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.55;margin-bottom:14px">Free for every Ugandan farmer, vet &amp; gardener.</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="/register" class="btn btn-p" style="justify-content:center;">🌱 Create Account</a>
+          <a href="/login" class="btn btn-o" style="justify-content:center;">🔑 Sign In</a>
+          <a href="/guest" class="btn btn-o btn-sm" style="justify-content:center;font-size:11px;">👤 Guest Access (no account)</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="card">
+      <div class="ch"><div class="ct">⚡ Quick Actions</div></div>
+      <div class="qa-grid">
+        <a href="/post/new" class="qa"><div class="qa-icon">📸</div><div class="qa-lbl">Share Post</div></a>
+        <a href="/market/list" class="qa"><div class="qa-icon">🏷️</div><div class="qa-lbl">List Produce</div></a>
+        <a href="/prices" class="qa"><div class="qa-icon">📊</div><div class="qa-lbl">Prices</div></a>
+        <a href="/weather" class="qa"><div class="qa-icon">🌦️</div><div class="qa-lbl">Weather</div></a>
+        <a href="/vets" class="qa"><div class="qa-icon">🐄</div><div class="qa-lbl">Find Vet</div></a>
+        <a href="/advisor" class="qa"><div class="qa-icon">🤖</div><div class="qa-lbl">Ask AI</div></a>
+      </div>
+    </div>
+
+    <!-- WEATHER MINI -->
+    <div class="wx-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div style="font-size:10px;opacity:.6;margin-bottom:3px;">📍 Kampala · {{ 'LIVE' if w.source=='live' else 'Demo' }}</div>
+          <div style="font-family:'Space Mono',sans-serif;font-size:36px;font-weight:700;line-height:1">{{ w.temp }}°C</div>
+          <div style="font-size:12px;opacity:.8;margin-top:3px">{{ w.desc }}</div>
+          <div style="font-size:10px;opacity:.58;margin-top:5px">💧{{ w.humidity }}% · 💨{{ w.wind }}km/h</div>
+        </div>
+        <div style="font-size:48px;opacity:.28">{{ w.emoji }}</div>
+      </div>
+      <a href="/weather" style="display:block;text-align:center;background:rgba(255,255,255,.14);border-radius:8px;padding:7px;color:#fff;text-decoration:none;font-size:11px;font-weight:700;margin-top:13px;">7-Day Forecast →</a>
+    </div>
+
+    <!-- SUPPORT QUICK LINK -->
+    <div class="card" style="background:var(--sky);border-color:var(--sprout);">
+      <div style="font-size:22px;margin-bottom:7px">🙋</div>
+      <div style="font-size:13px;font-weight:700;color:var(--soil);margin-bottom:4px;">Need Help?</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.55;margin-bottom:12px">Our support team is ready to assist farmers and traders across Uganda.</div>
+      <a href="/support" class="btn btn-g btn-sm" style="width:100%;justify-content:center;">Contact Support →</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="dash-footer">
+  <div class="footer-links">
+    <a href="/">🏠 Home</a>
+    <a href="/feed">📢 Feed</a>
+    <a href="/market">🏪 Market</a>
+    <a href="/support">🙋 Support</a>
+    <a href="/terms">📋 Terms</a>
+    <a href="/privacy">🔒 Privacy</a>
+  </div>
+  <div class="footer-copy">© 2025 NileHarvest UG · Made with ❤️ for Uganda's farmers 🇺🇬</div>
+</div>
+
+{% endblock %}

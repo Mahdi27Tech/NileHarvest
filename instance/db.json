@@ -1,0 +1,1319 @@
+{
+  "users": {
+    "u_okello": {
+      "id": "u_okello",
+      "username": "Okello Moses",
+      "email": "okello@demo.ug",
+      "password": "scrypt:32768:8:1$U6mGG8ZKRHyCXOoo$d34fc64a4cc9fa5c40216052c024195610be60ba2181430d392c9076e5cb5b323507b8a1829fc4dcef76546d7ef99a231b779f824cd901ab7aa4d939c3b185f6",
+      "role": "Farmer",
+      "district": "Kampala",
+      "avatar": null,
+      "bio": "Maize and coffee farmer from Kampala. 5 years experience.",
+      "joined": "2024-01-15",
+      "verified": false,
+      "rating": 4.7,
+      "ratings_count": 14
+    },
+    "u_nakato": {
+      "id": "u_nakato",
+      "username": "Dr. Grace Nakato",
+      "email": "nakato@demo.ug",
+      "password": "scrypt:32768:8:1$bxkBPlXKNgJwVjlZ$62168cce6b9841258348dbd05d5760dbd00ca14bc8602bbef134a09cb7112555b65f06668881f09fc28062e4e3d943555137fcc39067f2e075f92cebc79a876b",
+      "role": "Veterinarian",
+      "district": "Kampala",
+      "avatar": null,
+      "bio": "Certified vet \u2014 cattle & livestock, 10 years experience.",
+      "joined": "2024-02-01",
+      "verified": true,
+      "rating": 4.9,
+      "ratings_count": 28
+    },
+    "u_nalubega": {
+      "id": "u_nalubega",
+      "username": "Nalubega Florence",
+      "email": "nalubega@demo.ug",
+      "password": "scrypt:32768:8:1$FeQabeoUFf9PYlq3$4a614f921095662070dde9c0f8e6a3d3e2fe397f033241ad32ab7d131e0f43dd2c7aae08dcc10b6e94171d071dded1b3845fdef1536da22c0e56101d1abad15f",
+      "role": "Gardener",
+      "district": "Mukono",
+      "avatar": null,
+      "bio": "Urban gardener \u2014 tomatoes, kale and herbs in Mukono.",
+      "joined": "2024-03-10",
+      "verified": false,
+      "rating": 4.5,
+      "ratings_count": 9
+    },
+    "u_ssema": {
+      "id": "u_ssema",
+      "username": "Ssemakula James",
+      "email": "ssema@demo.ug",
+      "password": "scrypt:32768:8:1$wEotTs8Zb9U0ksuG$06929b2ab23d9f408a8964fa77c963d215061202e852a9e05f4e3049f587409d8229139f00c8fb9a2f631096b2e781e0f78f07866f133c8cccc8ffb98f85711d",
+      "role": "Farmer",
+      "district": "Nakaseke",
+      "avatar": null,
+      "bio": "Large-scale maize and coffee farmer, Nakaseke district.",
+      "joined": "2024-01-20",
+      "verified": false,
+      "rating": 4.3,
+      "ratings_count": 6
+    },
+    "u_mugisha": {
+      "id": "u_mugisha",
+      "username": "Mugisha Robert",
+      "email": "mugisha@demo.ug",
+      "password": "scrypt:32768:8:1$Q7nQ4OnTH0d2pdpw$abc687703e012c41111407cce1c3fde2c7f5ee54a2cd104089b5ddc9bc2668ee6bf087af8fc49985946b94aa59c32a4837ff071f7682c8d994f7b9824f75c5d4",
+      "role": "Trader",
+      "district": "Mbarara",
+      "avatar": null,
+      "bio": "Farm produce trader \u2014 Mbarara and Kampala markets.",
+      "joined": "2024-04-05",
+      "verified": false,
+      "rating": 4.0,
+      "ratings_count": 3
+    }
+  },
+  "posts": [
+    {
+      "id": "908832b8-7edc-4194-bc73-8bd9055ee3cc",
+      "user_id": "u_nakato",
+      "username": "Dr. Grace Nakato",
+      "role": "Veterinarian",
+      "verified": true,
+      "content": "\u26a0\ufe0f ALERT: ECF (East Coast Fever) cases rising in Iganga & Jinja. Symptoms: high fever, swollen lymph nodes, difficulty breathing. Apply acaricides every 7 days and call a vet immediately! \ud83d\udc04",
+      "image": null,
+      "tag": "Veterinary",
+      "likes": [
+        "u_okello",
+        "u_ssema",
+        "u_nalubega"
+      ],
+      "comments": [
+        {
+          "user": "Ssemakula James",
+          "uid": "u_ssema",
+          "text": "Calling you now doctor \u2014 one of my bulls looks sluggish!",
+          "time": "2025-03-30 09:15"
+        }
+      ],
+      "created_at": "2025-03-30 08:00"
+    },
+    {
+      "id": "6c6c8dcc-2b6b-45a3-9e8c-8e308d137c64",
+      "user_id": "u_nalubega",
+      "username": "Nalubega Florence",
+      "role": "Gardener",
+      "verified": false,
+      "content": "\ud83c\udf45 Harvested 80kg of Cal-J tomatoes from my 0.2-acre Mukono greenhouse! Sold at UGX 3,400/kg \u2014 UGX 272,000 in one day! Urban farming is real \ud83d\udcaa Who wants seedlings?",
+      "image": null,
+      "tag": "Yields",
+      "likes": [
+        "u_okello",
+        "u_nakato"
+      ],
+      "comments": [
+        {
+          "user": "Okello Moses",
+          "uid": "u_okello",
+          "text": "What fertilizer are you using?",
+          "time": "2025-03-29 14:30"
+        },
+        {
+          "user": "Nalubega Florence",
+          "uid": "u_nalubega",
+          "text": "CAN + organic compost. No shortcuts!",
+          "time": "2025-03-29 15:00"
+        }
+      ],
+      "created_at": "2025-03-29 12:00"
+    },
+    {
+      "id": "28e6ad56-ce17-443c-83e9-80a4b7ed772a",
+      "user_id": "u_ssema",
+      "username": "Ssemakula James",
+      "role": "Farmer",
+      "verified": false,
+      "content": "Help needed \ud83d\ude4f Maize leaves turning yellow from bottom up \u2014 week ago. Applied DAP but no top-dressing yet. Nitrogen deficiency? Nakaseke, 2 dry weeks.",
+      "image": null,
+      "tag": "Advice",
+      "likes": [
+        "u_okello"
+      ],
+      "comments": [
+        {
+          "user": "Dr. Grace Nakato",
+          "uid": "u_nakato",
+          "text": "Classic N-deficiency! Top-dress with CAN at 100kg/acre when soil is moist.",
+          "time": "2025-03-28 10:00"
+        }
+      ],
+      "created_at": "2025-03-28 09:00"
+    },
+    {
+      "id": "5fcc6cb0-a8d7-4023-b74e-a446b04c2201",
+      "user_id": "u_okello",
+      "username": "Okello Moses",
+      "role": "Farmer",
+      "verified": false,
+      "content": "\u2615 Record coffee harvest! 3.2 tonnes from 0.6ha \u2014 Arabica fetching UGX 12,500/kg at Kampala cooperative. Secrets: shade trees, January pruning, CBD fungicide. Happy to mentor! \ud83c\udf3f",
+      "image": null,
+      "tag": "Yields",
+      "likes": [
+        "u_nalubega",
+        "u_ssema",
+        "u_nakato",
+        "u_mugisha"
+      ],
+      "comments": [],
+      "created_at": "2025-03-27 16:00"
+    }
+  ],
+  "messages": {
+    "u_nakato::u_okello": [
+      {
+        "from": "u_nakato",
+        "text": "Hello Moses, top-dress your maize with CAN 100kg/acre soon!",
+        "time": "2025-03-28 10:05"
+      },
+      {
+        "from": "u_okello",
+        "text": "Thank you Doctor! Split into two applications?",
+        "time": "2025-03-28 10:20"
+      },
+      {
+        "from": "u_nakato",
+        "text": "Yes \u2014 two doses 3 weeks apart for best uptake.",
+        "time": "2025-03-28 10:25"
+      }
+    ]
+  },
+  "listings": [
+    {
+      "id": "d80350a4-efb9-4aed-8745-1a1a52be82bc",
+      "user_id": "u_ssema",
+      "seller": "Ssemakula James",
+      "district": "Nakaseke",
+      "crop": "Maize",
+      "emoji": "\ud83c\udf3d",
+      "description": "Dry maize grain, well-dried, no aflatoxin. Ready for immediate pickup or delivery within 50km.",
+      "qty": 500,
+      "unit": "kg",
+      "price": 850,
+      "image": null,
+      "organic": false,
+      "status": "available",
+      "created_at": "2025-03-28",
+      "views": 36,
+      "orders": 2
+    },
+    {
+      "id": "4666e38d-5fa6-4ab3-a284-985c46a88288",
+      "user_id": "u_nalubega",
+      "seller": "Nalubega Florence",
+      "district": "Mukono",
+      "crop": "Tomatoes",
+      "emoji": "\ud83c\udf45",
+      "description": "Fresh greenhouse Cal-J tomatoes. Organic, no synthetic pesticides. Harvested daily.",
+      "qty": 80,
+      "unit": "kg",
+      "price": 3400,
+      "image": null,
+      "organic": true,
+      "status": "available",
+      "created_at": "2025-03-29",
+      "views": 61,
+      "orders": 5
+    },
+    {
+      "id": "76e5dcbc-fce2-4905-a9f3-ccc41f77ab0c",
+      "user_id": "u_okello",
+      "seller": "Okello Moses",
+      "district": "Kampala",
+      "crop": "Coffee",
+      "emoji": "\u2615",
+      "description": "Premium Arabica, sun-dried, sorted grade A. Perfect for export or local roasters.",
+      "qty": 200,
+      "unit": "kg",
+      "price": 12500,
+      "image": null,
+      "organic": true,
+      "status": "available",
+      "created_at": "2025-03-27",
+      "views": 88,
+      "orders": 3
+    },
+    {
+      "id": "23139491-e702-4665-b596-b5da16756a45",
+      "user_id": "u_mugisha",
+      "seller": "Mugisha Robert",
+      "district": "Mbarara",
+      "crop": "Matoke",
+      "emoji": "\ud83c\udf4c",
+      "description": "Fresh green matoke bunches, 8-12 fingers per bunch. Picked to order.",
+      "qty": 40,
+      "unit": "bunches",
+      "price": 1200,
+      "image": null,
+      "organic": false,
+      "status": "available",
+      "created_at": "2025-03-26",
+      "views": 29,
+      "orders": 1
+    },
+    {
+      "id": "6955f098-521b-4361-83e9-e19bc12b83be",
+      "user_id": "u_ssema",
+      "seller": "Ssemakula James",
+      "district": "Nakaseke",
+      "crop": "Beans",
+      "emoji": "\ud83e\uded8",
+      "description": "K132 beans, well dried and sorted. High germination rate if using as seed.",
+      "qty": 300,
+      "unit": "kg",
+      "price": 2100,
+      "image": null,
+      "organic": false,
+      "status": "available",
+      "created_at": "2025-03-25",
+      "views": 41,
+      "orders": 4
+    },
+    {
+      "id": "23c267bd-483e-4608-b044-226ebb76cc3b",
+      "user_id": "u_nakato",
+      "seller": "Dr. Grace Nakato",
+      "district": "Kampala",
+      "crop": "Honey",
+      "emoji": "\ud83c\udf6f",
+      "description": "Raw forest honey from Mabira Forest beehives. Unprocessed, naturally crystallised.",
+      "qty": 30,
+      "unit": "jars",
+      "price": 18000,
+      "image": null,
+      "organic": true,
+      "status": "available",
+      "created_at": "2025-03-24",
+      "views": 19,
+      "orders": 0
+    }
+  ],
+  "reviews": {
+    "d80350a4-efb9-4aed-8745-1a1a52be82bc": [
+      {
+        "user": "Okello Moses",
+        "uid": "u_okello",
+        "rating": 5,
+        "comment": "Very clean maize, well dried. Fast delivery to Kampala!",
+        "date": "2025-03-20"
+      },
+      {
+        "user": "Mugisha Robert",
+        "uid": "u_mugisha",
+        "rating": 4,
+        "comment": "Good quality. Slightly more moisture than expected but still fine.",
+        "date": "2025-03-22"
+      }
+    ],
+    "4666e38d-5fa6-4ab3-a284-985c46a88288": [
+      {
+        "user": "Ssemakula James",
+        "uid": "u_ssema",
+        "rating": 5,
+        "comment": "Best tomatoes in Mukono! Always fresh and firm.",
+        "date": "2025-03-25"
+      },
+      {
+        "user": "Okello Moses",
+        "uid": "u_okello",
+        "rating": 5,
+        "comment": "Organic quality is genuine \u2014 no pesticide smell at all.",
+        "date": "2025-03-27"
+      }
+    ],
+    "76e5dcbc-fce2-4905-a9f3-ccc41f77ab0c": [
+      {
+        "user": "Mugisha Robert",
+        "uid": "u_mugisha",
+        "rating": 5,
+        "comment": "Premium grade, our roastery clients loved it!",
+        "date": "2025-03-15"
+      }
+    ]
+  },
+  "price_history": {
+    "Maize": [
+      {
+        "date": "2026-03-03",
+        "price": 888
+      },
+      {
+        "date": "2026-03-04",
+        "price": 900
+      },
+      {
+        "date": "2026-03-05",
+        "price": 916
+      },
+      {
+        "date": "2026-03-06",
+        "price": 960
+      },
+      {
+        "date": "2026-03-07",
+        "price": 974
+      },
+      {
+        "date": "2026-03-08",
+        "price": 990
+      },
+      {
+        "date": "2026-03-09",
+        "price": 1006
+      },
+      {
+        "date": "2026-03-10",
+        "price": 1029
+      },
+      {
+        "date": "2026-03-11",
+        "price": 1038
+      },
+      {
+        "date": "2026-03-12",
+        "price": 1070
+      },
+      {
+        "date": "2026-03-13",
+        "price": 1092
+      },
+      {
+        "date": "2026-03-14",
+        "price": 1118
+      },
+      {
+        "date": "2026-03-15",
+        "price": 1158
+      },
+      {
+        "date": "2026-03-16",
+        "price": 1169
+      },
+      {
+        "date": "2026-03-17",
+        "price": 1173
+      },
+      {
+        "date": "2026-03-18",
+        "price": 1156
+      },
+      {
+        "date": "2026-03-19",
+        "price": 1198
+      },
+      {
+        "date": "2026-03-20",
+        "price": 1245
+      },
+      {
+        "date": "2026-03-21",
+        "price": 1244
+      },
+      {
+        "date": "2026-03-22",
+        "price": 1277
+      },
+      {
+        "date": "2026-03-23",
+        "price": 1324
+      },
+      {
+        "date": "2026-03-24",
+        "price": 1332
+      },
+      {
+        "date": "2026-03-25",
+        "price": 1335
+      },
+      {
+        "date": "2026-03-26",
+        "price": 1309
+      },
+      {
+        "date": "2026-03-27",
+        "price": 1278
+      },
+      {
+        "date": "2026-03-28",
+        "price": 1319
+      },
+      {
+        "date": "2026-03-29",
+        "price": 1288
+      },
+      {
+        "date": "2026-03-30",
+        "price": 1321
+      },
+      {
+        "date": "2026-03-31",
+        "price": 1364
+      },
+      {
+        "date": "2026-04-01",
+        "price": 1346
+      }
+    ],
+    "Beans": [
+      {
+        "date": "2026-03-03",
+        "price": 2147
+      },
+      {
+        "date": "2026-03-04",
+        "price": 2154
+      },
+      {
+        "date": "2026-03-05",
+        "price": 2223
+      },
+      {
+        "date": "2026-03-06",
+        "price": 2147
+      },
+      {
+        "date": "2026-03-07",
+        "price": 2168
+      },
+      {
+        "date": "2026-03-08",
+        "price": 2196
+      },
+      {
+        "date": "2026-03-09",
+        "price": 2142
+      },
+      {
+        "date": "2026-03-10",
+        "price": 2189
+      },
+      {
+        "date": "2026-03-11",
+        "price": 2256
+      },
+      {
+        "date": "2026-03-12",
+        "price": 2192
+      },
+      {
+        "date": "2026-03-13",
+        "price": 2145
+      },
+      {
+        "date": "2026-03-14",
+        "price": 2060
+      },
+      {
+        "date": "2026-03-15",
+        "price": 2141
+      },
+      {
+        "date": "2026-03-16",
+        "price": 2142
+      },
+      {
+        "date": "2026-03-17",
+        "price": 2146
+      },
+      {
+        "date": "2026-03-18",
+        "price": 2211
+      },
+      {
+        "date": "2026-03-19",
+        "price": 2177
+      },
+      {
+        "date": "2026-03-20",
+        "price": 2107
+      },
+      {
+        "date": "2026-03-21",
+        "price": 2102
+      },
+      {
+        "date": "2026-03-22",
+        "price": 2068
+      },
+      {
+        "date": "2026-03-23",
+        "price": 2122
+      },
+      {
+        "date": "2026-03-24",
+        "price": 2109
+      },
+      {
+        "date": "2026-03-25",
+        "price": 2063
+      },
+      {
+        "date": "2026-03-26",
+        "price": 2098
+      },
+      {
+        "date": "2026-03-27",
+        "price": 2171
+      },
+      {
+        "date": "2026-03-28",
+        "price": 2183
+      },
+      {
+        "date": "2026-03-29",
+        "price": 2106
+      },
+      {
+        "date": "2026-03-30",
+        "price": 2105
+      },
+      {
+        "date": "2026-03-31",
+        "price": 2126
+      },
+      {
+        "date": "2026-04-01",
+        "price": 2104
+      }
+    ],
+    "Coffee": [
+      {
+        "date": "2026-03-03",
+        "price": 12550
+      },
+      {
+        "date": "2026-03-04",
+        "price": 12560
+      },
+      {
+        "date": "2026-03-05",
+        "price": 12161
+      },
+      {
+        "date": "2026-03-06",
+        "price": 12473
+      },
+      {
+        "date": "2026-03-07",
+        "price": 12571
+      },
+      {
+        "date": "2026-03-08",
+        "price": 12772
+      },
+      {
+        "date": "2026-03-09",
+        "price": 12972
+      },
+      {
+        "date": "2026-03-10",
+        "price": 12689
+      },
+      {
+        "date": "2026-03-11",
+        "price": 13075
+      },
+      {
+        "date": "2026-03-12",
+        "price": 12615
+      },
+      {
+        "date": "2026-03-13",
+        "price": 12370
+      },
+      {
+        "date": "2026-03-14",
+        "price": 12036
+      },
+      {
+        "date": "2026-03-15",
+        "price": 12635
+      },
+      {
+        "date": "2026-03-16",
+        "price": 13245
+      },
+      {
+        "date": "2026-03-17",
+        "price": 13739
+      },
+      {
+        "date": "2026-03-18",
+        "price": 13615
+      },
+      {
+        "date": "2026-03-19",
+        "price": 13257
+      },
+      {
+        "date": "2026-03-20",
+        "price": 13869
+      },
+      {
+        "date": "2026-03-21",
+        "price": 14159
+      },
+      {
+        "date": "2026-03-22",
+        "price": 14088
+      },
+      {
+        "date": "2026-03-23",
+        "price": 14665
+      },
+      {
+        "date": "2026-03-24",
+        "price": 15109
+      },
+      {
+        "date": "2026-03-25",
+        "price": 14718
+      },
+      {
+        "date": "2026-03-26",
+        "price": 15367
+      },
+      {
+        "date": "2026-03-27",
+        "price": 15057
+      },
+      {
+        "date": "2026-03-28",
+        "price": 15542
+      },
+      {
+        "date": "2026-03-29",
+        "price": 15506
+      },
+      {
+        "date": "2026-03-30",
+        "price": 15746
+      },
+      {
+        "date": "2026-03-31",
+        "price": 15545
+      },
+      {
+        "date": "2026-04-01",
+        "price": 16087
+      }
+    ],
+    "Tomatoes": [
+      {
+        "date": "2026-03-03",
+        "price": 3345
+      },
+      {
+        "date": "2026-03-04",
+        "price": 3307
+      },
+      {
+        "date": "2026-03-05",
+        "price": 3344
+      },
+      {
+        "date": "2026-03-06",
+        "price": 3248
+      },
+      {
+        "date": "2026-03-07",
+        "price": 3366
+      },
+      {
+        "date": "2026-03-08",
+        "price": 3281
+      },
+      {
+        "date": "2026-03-09",
+        "price": 3214
+      },
+      {
+        "date": "2026-03-10",
+        "price": 3272
+      },
+      {
+        "date": "2026-03-11",
+        "price": 3191
+      },
+      {
+        "date": "2026-03-12",
+        "price": 3306
+      },
+      {
+        "date": "2026-03-13",
+        "price": 3342
+      },
+      {
+        "date": "2026-03-14",
+        "price": 3489
+      },
+      {
+        "date": "2026-03-15",
+        "price": 3573
+      },
+      {
+        "date": "2026-03-16",
+        "price": 3742
+      },
+      {
+        "date": "2026-03-17",
+        "price": 3896
+      },
+      {
+        "date": "2026-03-18",
+        "price": 3953
+      },
+      {
+        "date": "2026-03-19",
+        "price": 3875
+      },
+      {
+        "date": "2026-03-20",
+        "price": 4007
+      },
+      {
+        "date": "2026-03-21",
+        "price": 4006
+      },
+      {
+        "date": "2026-03-22",
+        "price": 4181
+      },
+      {
+        "date": "2026-03-23",
+        "price": 4138
+      },
+      {
+        "date": "2026-03-24",
+        "price": 4084
+      },
+      {
+        "date": "2026-03-25",
+        "price": 4011
+      },
+      {
+        "date": "2026-03-26",
+        "price": 4002
+      },
+      {
+        "date": "2026-03-27",
+        "price": 3948
+      },
+      {
+        "date": "2026-03-28",
+        "price": 3997
+      },
+      {
+        "date": "2026-03-29",
+        "price": 4035
+      },
+      {
+        "date": "2026-03-30",
+        "price": 4000
+      },
+      {
+        "date": "2026-03-31",
+        "price": 3853
+      },
+      {
+        "date": "2026-04-01",
+        "price": 3764
+      }
+    ],
+    "Matoke": [
+      {
+        "date": "2026-03-03",
+        "price": 1238
+      },
+      {
+        "date": "2026-03-04",
+        "price": 1292
+      },
+      {
+        "date": "2026-03-05",
+        "price": 1258
+      },
+      {
+        "date": "2026-03-06",
+        "price": 1306
+      },
+      {
+        "date": "2026-03-07",
+        "price": 1341
+      },
+      {
+        "date": "2026-03-08",
+        "price": 1356
+      },
+      {
+        "date": "2026-03-09",
+        "price": 1410
+      },
+      {
+        "date": "2026-03-10",
+        "price": 1412
+      },
+      {
+        "date": "2026-03-11",
+        "price": 1481
+      },
+      {
+        "date": "2026-03-12",
+        "price": 1503
+      },
+      {
+        "date": "2026-03-13",
+        "price": 1485
+      },
+      {
+        "date": "2026-03-14",
+        "price": 1460
+      },
+      {
+        "date": "2026-03-15",
+        "price": 1413
+      },
+      {
+        "date": "2026-03-16",
+        "price": 1478
+      },
+      {
+        "date": "2026-03-17",
+        "price": 1466
+      },
+      {
+        "date": "2026-03-18",
+        "price": 1477
+      },
+      {
+        "date": "2026-03-19",
+        "price": 1514
+      },
+      {
+        "date": "2026-03-20",
+        "price": 1515
+      },
+      {
+        "date": "2026-03-21",
+        "price": 1519
+      },
+      {
+        "date": "2026-03-22",
+        "price": 1518
+      },
+      {
+        "date": "2026-03-23",
+        "price": 1480
+      },
+      {
+        "date": "2026-03-24",
+        "price": 1431
+      },
+      {
+        "date": "2026-03-25",
+        "price": 1391
+      },
+      {
+        "date": "2026-03-26",
+        "price": 1416
+      },
+      {
+        "date": "2026-03-27",
+        "price": 1392
+      },
+      {
+        "date": "2026-03-28",
+        "price": 1450
+      },
+      {
+        "date": "2026-03-29",
+        "price": 1480
+      },
+      {
+        "date": "2026-03-30",
+        "price": 1501
+      },
+      {
+        "date": "2026-03-31",
+        "price": 1520
+      },
+      {
+        "date": "2026-04-01",
+        "price": 1577
+      }
+    ],
+    "Cassava": [
+      {
+        "date": "2026-03-03",
+        "price": 446
+      },
+      {
+        "date": "2026-03-04",
+        "price": 460
+      },
+      {
+        "date": "2026-03-05",
+        "price": 455
+      },
+      {
+        "date": "2026-03-06",
+        "price": 463
+      },
+      {
+        "date": "2026-03-07",
+        "price": 462
+      },
+      {
+        "date": "2026-03-08",
+        "price": 475
+      },
+      {
+        "date": "2026-03-09",
+        "price": 478
+      },
+      {
+        "date": "2026-03-10",
+        "price": 461
+      },
+      {
+        "date": "2026-03-11",
+        "price": 449
+      },
+      {
+        "date": "2026-03-12",
+        "price": 445
+      },
+      {
+        "date": "2026-03-13",
+        "price": 465
+      },
+      {
+        "date": "2026-03-14",
+        "price": 474
+      },
+      {
+        "date": "2026-03-15",
+        "price": 469
+      },
+      {
+        "date": "2026-03-16",
+        "price": 453
+      },
+      {
+        "date": "2026-03-17",
+        "price": 474
+      },
+      {
+        "date": "2026-03-18",
+        "price": 463
+      },
+      {
+        "date": "2026-03-19",
+        "price": 451
+      },
+      {
+        "date": "2026-03-20",
+        "price": 462
+      },
+      {
+        "date": "2026-03-21",
+        "price": 460
+      },
+      {
+        "date": "2026-03-22",
+        "price": 459
+      },
+      {
+        "date": "2026-03-23",
+        "price": 473
+      },
+      {
+        "date": "2026-03-24",
+        "price": 492
+      },
+      {
+        "date": "2026-03-25",
+        "price": 506
+      },
+      {
+        "date": "2026-03-26",
+        "price": 518
+      },
+      {
+        "date": "2026-03-27",
+        "price": 520
+      },
+      {
+        "date": "2026-03-28",
+        "price": 522
+      },
+      {
+        "date": "2026-03-29",
+        "price": 534
+      },
+      {
+        "date": "2026-03-30",
+        "price": 536
+      },
+      {
+        "date": "2026-03-31",
+        "price": 538
+      },
+      {
+        "date": "2026-04-01",
+        "price": 557
+      }
+    ],
+    "Groundnuts": [
+      {
+        "date": "2026-03-03",
+        "price": 3951
+      },
+      {
+        "date": "2026-03-04",
+        "price": 3978
+      },
+      {
+        "date": "2026-03-05",
+        "price": 4170
+      },
+      {
+        "date": "2026-03-06",
+        "price": 4019
+      },
+      {
+        "date": "2026-03-07",
+        "price": 4108
+      },
+      {
+        "date": "2026-03-08",
+        "price": 3957
+      },
+      {
+        "date": "2026-03-09",
+        "price": 3826
+      },
+      {
+        "date": "2026-03-10",
+        "price": 3778
+      },
+      {
+        "date": "2026-03-11",
+        "price": 3944
+      },
+      {
+        "date": "2026-03-12",
+        "price": 3970
+      },
+      {
+        "date": "2026-03-13",
+        "price": 3859
+      },
+      {
+        "date": "2026-03-14",
+        "price": 3839
+      },
+      {
+        "date": "2026-03-15",
+        "price": 3928
+      },
+      {
+        "date": "2026-03-16",
+        "price": 4044
+      },
+      {
+        "date": "2026-03-17",
+        "price": 4176
+      },
+      {
+        "date": "2026-03-18",
+        "price": 4152
+      },
+      {
+        "date": "2026-03-19",
+        "price": 4337
+      },
+      {
+        "date": "2026-03-20",
+        "price": 4204
+      },
+      {
+        "date": "2026-03-21",
+        "price": 4271
+      },
+      {
+        "date": "2026-03-22",
+        "price": 4323
+      },
+      {
+        "date": "2026-03-23",
+        "price": 4525
+      },
+      {
+        "date": "2026-03-24",
+        "price": 4693
+      },
+      {
+        "date": "2026-03-25",
+        "price": 4641
+      },
+      {
+        "date": "2026-03-26",
+        "price": 4492
+      },
+      {
+        "date": "2026-03-27",
+        "price": 4354
+      },
+      {
+        "date": "2026-03-28",
+        "price": 4421
+      },
+      {
+        "date": "2026-03-29",
+        "price": 4562
+      },
+      {
+        "date": "2026-03-30",
+        "price": 4465
+      },
+      {
+        "date": "2026-03-31",
+        "price": 4404
+      },
+      {
+        "date": "2026-04-01",
+        "price": 4444
+      }
+    ],
+    "Rice": [
+      {
+        "date": "2026-03-03",
+        "price": 2535
+      },
+      {
+        "date": "2026-03-04",
+        "price": 2636
+      },
+      {
+        "date": "2026-03-05",
+        "price": 2713
+      },
+      {
+        "date": "2026-03-06",
+        "price": 2829
+      },
+      {
+        "date": "2026-03-07",
+        "price": 2752
+      },
+      {
+        "date": "2026-03-08",
+        "price": 2742
+      },
+      {
+        "date": "2026-03-09",
+        "price": 2649
+      },
+      {
+        "date": "2026-03-10",
+        "price": 2781
+      },
+      {
+        "date": "2026-03-11",
+        "price": 2782
+      },
+      {
+        "date": "2026-03-12",
+        "price": 2915
+      },
+      {
+        "date": "2026-03-13",
+        "price": 2865
+      },
+      {
+        "date": "2026-03-14",
+        "price": 2753
+      },
+      {
+        "date": "2026-03-15",
+        "price": 2680
+      },
+      {
+        "date": "2026-03-16",
+        "price": 2667
+      },
+      {
+        "date": "2026-03-17",
+        "price": 2676
+      },
+      {
+        "date": "2026-03-18",
+        "price": 2632
+      },
+      {
+        "date": "2026-03-19",
+        "price": 2663
+      },
+      {
+        "date": "2026-03-20",
+        "price": 2794
+      },
+      {
+        "date": "2026-03-21",
+        "price": 2866
+      },
+      {
+        "date": "2026-03-22",
+        "price": 2986
+      },
+      {
+        "date": "2026-03-23",
+        "price": 3058
+      },
+      {
+        "date": "2026-03-24",
+        "price": 3065
+      },
+      {
+        "date": "2026-03-25",
+        "price": 3062
+      },
+      {
+        "date": "2026-03-26",
+        "price": 3128
+      },
+      {
+        "date": "2026-03-27",
+        "price": 3213
+      },
+      {
+        "date": "2026-03-28",
+        "price": 3270
+      },
+      {
+        "date": "2026-03-29",
+        "price": 3203
+      },
+      {
+        "date": "2026-03-30",
+        "price": 3122
+      },
+      {
+        "date": "2026-03-31",
+        "price": 3171
+      },
+      {
+        "date": "2026-04-01",
+        "price": 3219
+      }
+    ]
+  }
+}

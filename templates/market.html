@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Marketplace — NileHarvest{% endblock %}
+{% block page_title %}Marketplace{% endblock %}
+{% block head %}<style>
+.mhero{background:linear-gradient(135deg,#BF360C,var(--red));border-radius:16px;padding:26px 30px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;}
+.mhero::after{content:'🏪';position:absolute;right:28px;bottom:0;font-size:72px;opacity:.22;}
+.filter-bar{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--mist);}
+.filter-bar select,.filter-bar input{border:1.5px solid var(--mist);border-radius:8px;padding:7px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);background:#fff;outline:none;cursor:pointer;}
+.filter-bar select:focus{border-color:var(--harvest);}
+.listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:15px;}
+.lcard{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--mist);transition:all .2s;display:flex;flex-direction:column;}
+.lcard:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.1);}
+.limg{height:130px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;background:linear-gradient(135deg,#FFF8E1,#FFFDE7);}
+.limg img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.lbadge{position:absolute;top:9px;right:9px;background:var(--sprout);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.lbadge.new{background:var(--vet);}
+.lstock{position:absolute;top:9px;left:9px;background:rgba(0,0,0,.55);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.lbody{padding:13px;flex:1;display:flex;flex-direction:column;}
+.lcrop{font-size:14px;font-weight:700;color:var(--soil);margin-bottom:3px;}
+.lseller{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.lrating{display:flex;align-items:center;gap:5px;margin-bottom:8px;}
+.lrat-stars{color:var(--harvest);font-size:12px;}
+.lrat-n{font-size:11px;color:var(--muted);}
+.lprice{font-family:'Space Mono',sans-serif;font-size:17px;font-weight:700;color:var(--red);}
+.lunit{font-size:11px;color:var(--muted);}
+.lfooter{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:9px;}
+.lloc{font-size:11px;color:var(--muted);}
+</style>{% endblock %}
+{% block content %}
+<div class="mhero">
+  <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:5px;">🏪 Farm Produce Market</div>
+  <p style="font-size:13px;opacity:.8;">Buy direct from Uganda's farmers — no middleman, better prices, rated sellers.</p>
+</div>
+
+<!-- FILTER BAR -->
+<form class="filter-bar" method="GET">
+  <select name="district" onchange="this.form.submit()">
+    <option value="All" {% if sel_district=='All' %}selected{% endif %}>📍 All Districts</option>
+    {% for d in districts %}<option value="{{ d }}" {% if sel_district==d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+  </select>
+  <select name="crop" onchange="this.form.submit()">
+    <option value="All" {% if sel_crop=='All' %}selected{% endif %}>🌾 All Crops</option>
+    {% for c in all_crops %}<option value="{{ c }}" {% if sel_crop==c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <select name="sort" onchange="this.form.submit()">
+    <option value="newest" {% if sort_by=='newest' %}selected{% endif %}>🕐 Newest</option>
+    <option value="price_asc" {% if sort_by=='price_asc' %}selected{% endif %}>💰 Cheapest</option>
+    <option value="price_desc" {% if sort_by=='price_desc' %}selected{% endif %}>💎 Most Expensive</option>
+    <option value="rating" {% if sort_by=='rating' %}selected{% endif %}>⭐ Top Rated</option>
+  </select>
+  <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;white-space:nowrap;">
+    <input type="checkbox" name="organic" value="1" {% if sel_organic=='1' %}checked{% endif %} onchange="this.form.submit()"> 🌿 Organic only
+  </label>
+  <span style="font-size:12px;color:var(--muted);margin-left:auto;">{{ listings|length }} listing{{ 's' if listings|length != 1 }}</span>
+  <a href="/market/list" class="btn btn-p btn-sm">+ List Produce</a>
+</form>
+
+{% if not listings %}
+<div style="text-align:center;padding:60px;color:var(--muted);">
+  <div style="font-size:56px;margin-bottom:12px">🌾</div>
+  <div style="font-size:15px;font-weight:700;margin-bottom:7px">No listings match your filters</div>
+  <a href="/market" class="btn btn-p">Clear Filters</a>
+</div>
+{% endif %}
+
+<div class="listing-grid">
+  {% for item in listings %}
+  <div class="lcard">
+    <div class="limg">
+      {% if item.image %}<img src="/uploads/{{ item.image }}" alt="{{ item.crop }}">{% endif %}
+      <span style="position:relative;z-index:1;">{{ item.emoji }}</span>
+      {% if item.organic %}<span class="lbadge">🌿 Organic</span>{% endif %}
+      <span class="lstock">{{ item.qty }} {{ item.unit }}</span>
+    </div>
+    <div class="lbody">
+      <div class="lcrop">{{ item.crop }}</div>
+      <div class="lseller">👨‍🌾 {{ item.seller }} · 📍 {{ item.district }}</div>
+      <div class="lrating">
+        <span class="lrat-stars">
+          {% set r = item.avg_rating %}
+          {% for i in range(5) %}{% if i < r|int %}★{% elif (r - r|int) >= 0.5 and i == r|int %}½{% else %}☆{% endif %}{% endfor %}
+        </span>
+        <span class="lrat-n">{{ item.avg_rating if item.avg_rating > 0 else 'No' }} ({{ item.reviews_count }} review{{ 's' if item.reviews_count != 1 }})</span>
+      </div>
+      <div><span class="lprice">UGX {{ '{:,}'.format(item.price) }}</span><span class="lunit">/{{ item.unit }}</span></div>
+      <div class="lfooter">
+        <span class="lloc">👁 {{ item.get('views',0) }} views</span>
+        <div style="display:flex;gap:5px;">
+          <a href="/market/listing/{{ item.id }}" class="btn btn-o btn-xs" style="text-decoration:none;">View</a>
+          <a href="/chat/{{ item.user_id }}" class="btn btn-p btn-xs" style="text-decoration:none;">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

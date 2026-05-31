@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Vet Experts — NileHarvest{% endblock %}
+{% block page_title %}🐄 Vet Experts{% endblock %}
+{% block content %}
+<div style="background:linear-gradient(135deg,#1565C0,#0D47A1);border-radius:16px;padding:26px 30px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;">
+  <div style="position:absolute;right:28px;bottom:0;font-size:72px;opacity:.18">🐄</div>
+  <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:5px;">Veterinary Expert Network</div>
+  <p style="font-size:13px;opacity:.78;max-width:480px;">Connect with certified vets for livestock care, disease diagnosis and emergency farm visits.</p>
+</div>
+<div style="background:linear-gradient(135deg,#B71C1C,var(--red));border-radius:13px;padding:18px 22px;color:#fff;display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap;">
+  <div style="font-size:36px">🚨</div>
+  <div style="flex:1;"><div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:2px;">Emergency Livestock Hotline — 24/7</div>
+    <div style="font-size:12px;opacity:.85;">For critical animal emergencies across all Uganda districts</div></div>
+  <div style="background:#fff;color:var(--red);border-radius:11px;padding:11px 22px;font-weight:700;font-size:14px;">📞 0800-VET-UGA</div>
+</div>
+{% if vets %}
+<h2 style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:14px;color:var(--soil)">Registered Veterinarians ({{ vets|length }})</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:22px;">
+  {% for v in vets %}
+  <div style="background:#fff;border-radius:var(--r);padding:18px;border:1px solid #BBDEFB;transition:all .2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(21,101,192,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+    <div style="display:flex;gap:12px;align-items:flex-start;">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--vet);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0;font-weight:700;overflow:hidden;">
+        {% if v.avatar %}<img src="/uploads/{{ v.avatar }}" style="width:100%;height:100%;object-fit:cover;">{% else %}{{ v.username[0] }}{% endif %}
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;color:var(--soil);">{{ v.username }}{% if v.verified %} <span style="color:var(--vet);">✓</span>{% endif %}</div>
+        <div style="font-size:11px;color:var(--vet);font-weight:600;margin-bottom:3px;">{{ v.role }} · {{ v.district }}</div>
+        {% if v.bio %}<div style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:9px;">{{ v.bio }}</div>{% endif %}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="/chat/{{ v.id }}" class="btn btn-b btn-sm" style="text-decoration:none;">💬 Message</a>
+          <span style="background:#E3F2FD;color:var(--vet);border-radius:8px;padding:5px 9px;font-size:10px;font-weight:700;">🟢 Available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div style="text-align:center;padding:44px;color:var(--muted);"><div style="font-size:44px;margin-bottom:11px">🐄</div>
+  <div style="font-size:14px;font-weight:700;margin-bottom:5px;">No vets registered yet</div>
+  <p style="font-size:12px;">Are you a vet? <a href="/register" style="color:var(--vet);font-weight:700;">Register now</a> and join the network!</p></div>
+{% endif %}
+<div class="card"><div class="ch"><div class="ct">🦠 Disease Watch — Uganda 2025</div><span class="tag tr">3 Active</span></div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    {% for sev,name,animals,area,cls in [('🔴','East Coast Fever (ECF)','🐄 Cattle','High risk — Eastern Uganda','tr'),('🔴','Newcastle Disease','🐓 Poultry','Seasonal outbreak','tr'),('🟡','African Swine Fever (ASF)','🐖 Pigs','Central region','ta'),('🟢','Foot & Mouth Disease','🐄🐐 Ruminants','Currently low risk','tg')] %}
+    <div style="display:flex;align-items:center;gap:11px;padding:11px 13px;background:#fff;border-radius:10px;border:1px solid var(--mist);">
+      <span>{{ sev }}</span>
+      <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--soil);">{{ name }}</div><div style="font-size:11px;color:var(--muted);">{{ animals }} · {{ area }}</div></div>
+      <span class="tag {{ cls }}">{% if sev=='🔴' %}High{% elif sev=='🟡' %}Medium{% else %}Low{% endif %}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

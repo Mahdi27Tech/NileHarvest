@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign In — NileHarvest{% endblock %}
+{% block page_title %}Sign In{% endblock %}
+{% block content %}
+<div style="max-width:420px;margin:36px auto;">
+<div class="card">
+  <div style="text-align:center;margin-bottom:22px;"><div style="font-size:44px;margin-bottom:7px">🌾</div>
+    <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--soil);">Welcome back!</div>
+    <p style="font-size:12px;color:var(--muted);margin-top:5px;">Sign in or continue as guest — platform is open to all.</p>
+  </div>
+  <form method="POST">
+    <div class="fg"><label>Email</label><input type="email" name="email" class="fi" placeholder="your@email.com" required></div>
+    <div class="fg"><label>Password</label><input type="password" name="password" class="fi" placeholder="••••••••" required></div>
+    <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;margin-top:3px;">🔑 Sign In</button>
+  </form>
+  <div style="text-align:center;margin-top:14px;display:flex;flex-direction:column;gap:7px;">
+    <a href="/register" style="font-size:12px;color:var(--leaf);font-weight:600;text-decoration:none;">No account? Register free →</a>
+    <a href="/guest" class="btn btn-o btn-sm" style="justify-content:center;">👤 Continue as Guest (no account needed)</a>
+  </div>
+  <div style="background:var(--mist);border-radius:9px;padding:10px;margin-top:14px;font-size:11px;color:var(--muted);text-align:center;">
+    Demo: <b>okello@demo.ug</b> / <b>demo123</b> &nbsp;·&nbsp; Vet: <b>nakato@demo.ug</b> / <b>demo123</b>
+  </div>
+</div>
+</div>
+{% endblock %}

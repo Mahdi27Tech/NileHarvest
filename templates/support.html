@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block title %}Support — NileHarvest UG{% endblock %}
+{% block page_title %}🙋 Support{% endblock %}
+{% block head %}
+<style>
+.sup-hero{
+  background:linear-gradient(135deg,var(--leaf),#1B5E20);
+  border-radius:16px;padding:32px 36px;color:#fff;margin-bottom:24px;
+  position:relative;overflow:hidden;
+}
+.sup-hero::after{content:'🌾';position:absolute;right:32px;bottom:0;font-size:80px;opacity:.18;}
+.contact-card{
+  background:#fff;border-radius:var(--r);padding:24px;
+  border:2px solid transparent;transition:all .25s;
+  display:flex;align-items:flex-start;gap:18px;
+  text-decoration:none;color:inherit;
+}
+.contact-card:hover{border-color:var(--harvest);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.1);}
+.cc-icon{
+  width:54px;height:54px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.cc-title{font-size:15px;font-weight:700;color:var(--soil);margin-bottom:3px;}
+.cc-sub{font-size:12px;color:var(--muted);line-height:1.55;}
+.cc-action{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;}
+
+.faq-item{
+  background:#fff;border-radius:var(--r);border:1px solid var(--mist);
+  margin-bottom:10px;overflow:hidden;
+}
+.faq-q{
+  padding:16px 20px;font-size:14px;font-weight:700;color:var(--soil);
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  transition:background .2s;user-select:none;
+}
+.faq-q:hover{background:var(--mist);}
+.faq-a{
+  padding:0 20px;font-size:13px;color:var(--text);line-height:1.7;
+  max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;
+}
+.faq-a.open{max-height:300px;padding:0 20px 16px;}
+.faq-arrow{transition:transform .3s;font-size:12px;color:var(--muted);}
+.faq-arrow.open{transform:rotate(180deg);}
+
+.hours-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid var(--mist);font-size:13px;
+}
+.hours-row:last-child{border-bottom:none;}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<div class="sup-hero">
+  <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:6px;">We're here to help 👋</div>
+  <p style="font-size:13px;opacity:.8;max-width:480px;line-height:1.6;">
+    NileHarvest support is available to every farmer, trader and vet across Uganda.
+    Reach us by email or WhatsApp — we respond as fast as we can!
+  </p>
+</div>
+
+<!-- CONTACT CARDS -->
+<div class="g2" style="margin-bottom:24px;">
+  <a href="mailto:nileharvestsupport@gmail.com" class="contact-card">
+    <div class="cc-icon" style="background:#FFF8E1;">📧</div>
+    <div>
+      <div class="cc-title">Email Support</div>
+      <div class="cc-sub">Send us a detailed message — account help, listing issues, bug reports, partnership enquiries.</div>
+      <div class="cc-action" style="color:var(--harvest);">nileharvestsupport@gmail.com →</div>
+    </div>
+  </a>
+
+  <a href="https://wa.me/256765552897" target="_blank" rel="noopener" class="contact-card">
+    <div class="cc-icon" style="background:#E8F5E9;">💬</div>
+    <div>
+      <div class="cc-title">WhatsApp Support</div>
+      <div class="cc-sub">Fast replies for urgent farming issues — livestock emergencies, market questions, technical help.</div>
+      <div class="cc-action" style="color:var(--leaf);">+256 765 552 897 → Chat Now</div>
+    </div>
+  </a>
+</div>
+
+<!-- SEND MESSAGE FORM -->
+<div class="g65" style="align-items:start;">
+  <div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--soil);margin-bottom:16px;">📨 Send Us a Message</h2>
+    <div class="card">
+      <form id="support-form" onsubmit="submitSupport(event)">
+        <div class="g2" style="gap:12px;">
+          <div class="fg">
+            <label>Your Name</label>
+            <input type="text" class="fi" placeholder="e.g. Okello Moses" required>
+          </div>
+          <div class="fg">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" class="fi" placeholder="+256 7XX XXX XXX">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Email (optional)</label>
+          <input type="email" class="fi" placeholder="your@email.com">
+        </div>
+        <div class="fg">
+          <label>Topic</label>
+          <select class="fi">
+            <option>🐛 Bug Report</option>
+            <option>🏪 Marketplace Issue</option>
+            <option>👤 Account Help</option>
+            <option>🌾 Farming Question</option>
+            <option>🐄 Veterinary Referral</option>
+            <option>🤝 Partnership / Business</option>
+            <option>💡 Feedback / Suggestion</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Message</label>
+          <textarea class="fi" style="min-height:110px;" placeholder="Describe your issue or question in detail — the more info you give, the faster we can help!" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-g" style="width:100%;justify-content:center;">📤 Send Message</button>
+      </form>
+      <div id="form-success" style="display:none;background:var(--sky);border-radius:10px;padding:18px;text-align:center;margin-top:12px;">
+        <div style="font-size:36px;margin-bottom:8px">✅</div>
+        <div style="font-size:14px;font-weight:700;color:var(--leaf)">Message sent!</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">We'll get back to you on WhatsApp or Email within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+
+    <!-- RESPONSE TIMES -->
+    <div class="card">
+      <div class="ch"><div class="ct">⏱️ Response Times</div></div>
+      <div class="hours-row">
+        <span>WhatsApp (urgent)</span>
+        <span style="font-weight:700;color:var(--leaf);">1–3 hours</span>
+      </div>
+      <div class="hours-row">
+        <span>Email (general)</span>
+        <span style="font-weight:700;color:var(--harvest);">Within 24 hrs</span>
+      </div>
+      <div class="hours-row">
+        <span>Bug reports</span>
+        <span style="font-weight:700;color:var(--vet);">48 hours</span>
+      </div>
+      <div class="hours-row">
+        <span>Partnership enquiries</span>
+        <span style="font-weight:700;color:var(--muted);">3–5 business days</span>
+      </div>
+      <div style="background:var(--sky);border-radius:9px;padding:11px;font-size:11px;color:var(--leaf);font-weight:600;margin-top:10px;">
+        🟢 Support hours: Mon–Sat, 7AM–8PM EAT
+      </div>
+    </div>
+
+    <!-- DIRECT CONTACTS -->
+    <div class="card">
+      <div class="ch"><div class="ct">📞 Direct Contacts</div></div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:12px;padding:11px;background:var(--mist);border-radius:10px;">
+          <div style="font-size:22px;">📧</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;">Email</div>
+            <a href="mailto:nileharvestsupport@gmail.com" style="font-size:12px;color:var(--leaf);font-weight:700;text-decoration:none;">nileharvestsupport@gmail.com</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px;background:var(--mist);border-radius:10px;">
+          <div style="font-size:22px;">💬</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;">WhatsApp</div>
+            <a href="https://wa.me/256765552897" target="_blank" style="font-size:12px;color:var(--leaf);font-weight:700;text-decoration:none;">+256 765 552 897</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:11px;background:var(--mist);border-radius:10px;">
+          <div style="font-size:22px;">📍</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;">Based In</div>
+            <div style="font-size:12px;color:var(--soil);font-weight:600;">Kampala, Uganda 🇺🇬</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="card" style="background:var(--soil);border:none;color:#fff;">
+      <div style="font-size:22px;margin-bottom:7px;">👥</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:5px;">Ask the Community</div>
+      <div style="font-size:11px;opacity:.72;line-height:1.6;margin-bottom:12px;">
+        Got a farming question? Post it on the community feed — 2,800+ farmers and vets are there to help!
+      </div>
+      <a href="/feed" style="display:block;background:var(--harvest);color:var(--soil);text-align:center;border-radius:8px;padding:9px;font-weight:700;font-size:12px;text-decoration:none;">Go to Community Feed →</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- FAQ -->
+<h2 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--soil);margin:28px 0 16px;">❓ Frequently Asked Questions</h2>
+<div id="faq">
+  {% for q,a in [
+    ('Is NileHarvest free to use?', 'Yes — NileHarvest is completely free for all farmers, vets, gardeners and traders across Uganda. Creating an account, posting, messaging, browsing the marketplace and using the AI advisor are all 100% free with no hidden charges.'),
+    ('Do I need an account to use the platform?', 'No account is needed to browse, post to the community feed or contact sellers. Creating a free account gives you a persistent profile, post history and direct messaging. You can also click "Guest Access" to explore with a demo account instantly.'),
+    ('How do I list my produce for sale?', 'Click "List Produce" in the sidebar or marketplace page. Fill in your crop, quantity, price and district — add a photo for better visibility. Your listing goes live immediately and buyers across Uganda can contact you directly.'),
+    ('How do I contact a seller or vet?', 'Each listing and vet profile has a "Message" or "Contact" button that opens a direct chat. You can also find any user by clicking Messages → All Users. No phone number is shared unless you choose to share it.'),
+    ('Are the market prices accurate?', 'Prices on the Price Trends page are indicative, based on data collected from major Uganda markets (Kampala Central, Owino, Nakasero). Actual farm-gate prices may vary 5–20% based on quality, location and season. For real prices, check listings directly in the Marketplace.'),
+    ('How do I get live weather instead of demo data?', 'Get a free API key from openweathermap.org (takes ~10 minutes). Set the environment variable WEATHER_KEY=your_key and restart NileHarvest. Live Kampala weather will load automatically. Without the key, the app uses realistic demo data.'),
+    ('My account or listing has a problem — what do I do?', 'Contact us on WhatsApp at +256 765 552 897 or email nileharvestsupport@gmail.com with a description of the issue. For listing problems, include the listing title and your username. We respond within 24 hours on weekdays.'),
+    ('Can I run NileHarvest on my phone?', 'Yes! NileHarvest runs in Termux on Android — just install Python, run pip install flask werkzeug requests, then python app.py. Access it at http://localhost:5000. It also works on PythonAnywhere for free online hosting.'),
+  ] %}
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      <span>{{ q }}</span>
+      <span class="faq-arrow">▼</span>
+    </div>
+    <div class="faq-a">{{ a }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<script>
+function toggleFaq(el) {
+  const ans = el.nextElementSibling;
+  const arrow = el.querySelector('.faq-arrow');
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-arrow').forEach(a => a.classList.remove('open'));
+  if (!isOpen) { ans.classList.add('open'); arrow.classList.add('open'); }
+}
+function submitSupport(e) {
+  e.preventDefault();
+  document.getElementById('form-success').style.display = 'block';
+  e.target.style.display = 'none';
+}
+</script>
+{% endblock %}

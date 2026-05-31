@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}AI Advisor — NileHarvest{% endblock %}
+{% block page_title %}🤖 AI Advisor{% endblock %}
+{% block head %}<style>
+.ai-hero{background:linear-gradient(135deg,#4A148C,#7B1FA2);border-radius:16px;padding:26px 30px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden;}
+.ai-hero::after{content:'🤖';position:absolute;right:28px;bottom:0;font-size:72px;opacity:.2;}
+.chat-a{background:#fff;border:1px solid var(--mist);border-radius:var(--r);min-height:320px;max-height:420px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px;}
+.am{display:flex;gap:8px;align-items:flex-end;}
+.am.u{flex-direction:row-reverse;}
+.aav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.aav.bot{background:linear-gradient(135deg,#4A148C,#7B1FA2);color:#fff;}
+.aav.u{background:linear-gradient(135deg,var(--sprout),var(--harvest));}
+.abub{max-width:74%;padding:10px 14px;border-radius:13px;font-size:13px;line-height:1.6;}
+.am.bot .abub{background:var(--mist);color:var(--text);border-radius:3px 13px 13px 13px;}
+.am.u .abub{background:#7B1FA2;color:#fff;border-radius:13px 13px 3px 13px;}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7B1FA2;margin:0 2px;animation:bounce .9s infinite;}
+.typing span:nth-child(2){animation-delay:.15s;}.typing span:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+</style>{% endblock %}
+{% block content %}
+<div style="max-width:740px;margin:0 auto;">
+<div class="ai-hero">
+  <div style="font-family:'Playfair Display',serif;font-size:23px;font-weight:700;margin-bottom:5px;">ShambaAI — Agricultural Advisor</div>
+  <p style="font-size:13px;opacity:.78;max-width:460px;">Ask anything about Ugandan crops, animal health, market prices or best farming practices.</p>
+</div>
+<div class="chat-a" id="ca">
+  <div class="am bot"><div class="aav bot">🤖</div>
+    <div class="abub">Mwaramutse! 🌾 I'm ShambaAI, your agricultural advisor for Uganda. Ask me about crops, livestock diseases, planting seasons, market prices, fertilizers — anything farming-related! What can I help you with today?</div></div>
+</div>
+<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;">
+  {% for q in ['Why are my maize leaves yellow?','Best time to plant beans in Kampala?','How to treat Newcastle disease?','Tomato prices today?','How to control Fall Armyworm?','Signs of East Coast Fever?','Best fertilizer for tomatoes?','How to start a fish pond?'] %}
+  <button onclick="askAI('{{ q }}')" style="background:var(--mist);border:none;border-radius:20px;padding:6px 13px;font-size:11px;font-weight:600;color:var(--soil);cursor:pointer;transition:all .2s;" onmouseover="this.style.background='#EDE7F6';this.style.color='#4A148C'" onmouseout="this.style.background='var(--mist)';this.style.color='var(--soil)'">{{ q }}</button>
+  {% endfor %}
+</div>
+<div style="display:flex;gap:9px;">
+  <input type="text" id="ai-in" class="fi" placeholder="Ask about crops, animals, prices, weather…" onkeydown="if(event.key==='Enter')askAI()">
+  <button onclick="askAI()" style="background:linear-gradient(135deg,#7B1FA2,#4A148C);color:#fff;border:none;border-radius:11px;padding:0 20px;font-size:17px;cursor:pointer;transition:transform .15s;flex-shrink:0;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">➤</button>
+</div>
+</div>
+<script>
+function addMsg(txt,role){const ca=document.getElementById('ca');const d=document.createElement('div');d.className='am '+role;d.innerHTML=`<div class="aav ${role}">${role==='bot'?'🤖':'👨‍🌾'}</div><div class="abub">${txt}</div>`;ca.appendChild(d);ca.scrollTop=ca.scrollHeight;}
+function showTyping(){const ca=document.getElementById('ca');const d=document.createElement('div');d.className='am bot';d.id='typ';d.innerHTML='<div class="aav bot">🤖</div><div class="abub"><span class="typing"><span></span><span></span><span></span></span></div>';ca.appendChild(d);ca.scrollTop=ca.scrollHeight;}
+function askAI(pre){const inp=document.getElementById('ai-in');const q=pre||inp.value.trim();if(!q)return;addMsg(q,'u');inp.value='';showTyping();
+  fetch('/advisor/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})})
+    .then(r=>r.json()).then(d=>{document.getElementById('typ')?.remove();addMsg(d.reply,'bot');})
+    .catch(()=>{document.getElementById('typ')?.remove();addMsg('Sorry, something went wrong. Please try again!','bot');});}
+</script>
+{% endblock %}

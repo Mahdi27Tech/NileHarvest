@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.crop }} — NileHarvest Market{% endblock %}
+{% block page_title %}Listing Detail{% endblock %}
+{% block head %}<style>
+.det-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;}
+.det-img{border-radius:14px;overflow:hidden;height:300px;background:linear-gradient(135deg,#FFF8E1,#FFFDE7);display:flex;align-items:center;justify-content:center;font-size:100px;position:relative;}
+.det-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.rev-item{background:var(--mist);border-radius:10px;padding:13px 15px;margin-bottom:9px;}
+.rev-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.rev-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--sprout),var(--harvest));display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:700;flex-shrink:0;}
+.star-pick label{font-size:28px;cursor:pointer;color:var(--mist);transition:color .1s;}
+.star-pick input:checked ~ label,.star-pick label:hover,.star-pick label:hover ~ label{color:var(--harvest);}
+@media(max-width:768px){.det-grid{grid-template-columns:1fr;}}
+</style>{% endblock %}
+{% block content %}
+<div style="margin-bottom:14px;"><a href="/market" class="btn btn-o btn-sm">← Back to Market</a></div>
+
+<div class="det-grid">
+  <!-- LEFT -->
+  <div>
+    <div class="det-img">
+      {% if listing.image %}<img src="/uploads/{{ listing.image }}" alt="{{ listing.crop }}">{% endif %}
+      <span style="position:relative;z-index:1;">{{ listing.emoji }}</span>
+      {% if listing.organic %}<span style="position:absolute;top:12px;right:12px;background:var(--sprout);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;">🌿 Organic</span>{% endif %}
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="ch"><div class="ct">📋 Description</div></div>
+      <p style="font-size:14px;line-height:1.7;color:var(--text);">{{ listing.description or 'No description provided.' }}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+        <div style="background:var(--mist);border-radius:10px;padding:11px;text-align:center;">
+          <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:3px;">QUANTITY</div>
+          <div style="font-family:'Space Mono',sans-serif;font-size:18px;font-weight:700;color:var(--soil);">{{ listing.qty }} {{ listing.unit }}</div>
+        </div>
+        <div style="background:var(--mist);border-radius:10px;padding:11px;text-align:center;">
+          <div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:3px;">VIEWS</div>
+          <div style="font-family:'Space Mono',sans-serif;font-size:18px;font-weight:700;color:var(--soil);">{{ listing.views }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS SECTION -->
+    <div class="card" style="margin-top:16px;">
+      <div class="ch">
+        <div class="ct">⭐ Reviews ({{ reviews|length }})</div>
+        {% if avg_rating > 0 %}
+        <div>
+          <span style="color:var(--harvest);font-size:16px;">
+            {% for i in range(5) %}{% if i < avg_rating|int %}★{% elif (avg_rating - avg_rating|int) >= 0.5 and i == avg_rating|int %}½{% else %}☆{% endif %}{% endfor %}
+          </span>
+          <span style="font-size:13px;font-weight:700;color:var(--soil);margin-left:4px;">{{ avg_rating }}/5</span>
+        </div>
+        {% endif %}
+      </div>
+
+      {% for rev in reviews %}
+      <div class="rev-item">
+        <div class="rev-head">
+          <div class="rev-av">{{ rev.user[0] }}</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--soil);">{{ rev.user }}</div>
+            <div style="color:var(--harvest);font-size:12px;">{{ '★' * rev.rating }}{{ '☆' * (5 - rev.rating) }}</div>
+          </div>
+          <span style="margin-left:auto;font-size:10px;color:var(--muted);">{{ rev.date }}</span>
+        </div>
+        <p style="font-size:13px;color:var(--text);line-height:1.55;">{{ rev.comment }}</p>
+      </div>
+      {% else %}
+      <p style="font-size:13px;color:var(--muted);text-align:center;padding:16px 0;">No reviews yet — be the first!</p>
+      {% endfor %}
+
+      <!-- ADD REVIEW -->
+      <div style="border-top:1px solid var(--mist);padding-top:14px;margin-top:14px;">
+        <div style="font-size:13px;font-weight:700;color:var(--soil);margin-bottom:10px;">✍️ Leave a Review</div>
+        <form action="/market/listing/{{ listing.id }}/review" method="POST">
+          {% if not user %}
+          <div class="fg"><label>Your Name</label><input type="text" name="name" class="fi" placeholder="Your name…" required></div>
+          {% endif %}
+          <div class="fg">
+            <label>Rating</label>
+            <div class="star-pick" style="display:flex;flex-direction:row-reverse;gap:3px;margin-bottom:4px;">
+              {% for i in range(5,0,-1) %}
+              <input type="radio" name="rating" id="s{{ i }}" value="{{ i }}" {% if i==5 %}checked{% endif %}>
+              <label for="s{{ i }}" style="font-size:26px;cursor:pointer;color:var(--mist);transition:color .1s;" onmouseover="highlightStars({{ i }})" onmouseout="resetStars()">★</label>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="fg"><label>Comment</label><textarea name="comment" class="fi" placeholder="What did you think of this produce?" style="min-height:70px;"></textarea></div>
+          <button type="submit" class="btn btn-p btn-sm">⭐ Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <div class="card">
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--soil);margin-bottom:4px;">{{ listing.crop }}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">📍 {{ listing.district }} · Listed {{ listing.created_at }}</div>
+      <div style="font-family:'Space Mono',sans-serif;font-size:30px;font-weight:700;color:var(--red);margin-bottom:4px;">UGX {{ '{:,}'.format(listing.price) }}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">per {{ listing.unit }} · {{ listing.qty }} {{ listing.unit }} available</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="/chat/{{ listing.user_id }}" class="btn btn-p" style="justify-content:center;">💬 Message Seller</a>
+        <a href="tel:+256000000000" class="btn btn-g" style="justify-content:center;">📞 Call Seller</a>
+      </div>
+    </div>
+
+    {% if seller %}
+    <div class="card">
+      <div class="ch"><div class="ct">👨‍🌾 Seller Info</div></div>
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px;">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--sprout),var(--harvest));display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;font-weight:700;overflow:hidden;">
+          {% if seller.avatar %}<img src="/uploads/{{ seller.avatar }}" style="width:100%;height:100%;object-fit:cover;">{% else %}{{ seller.username[0] }}{% endif %}
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--soil);">{{ seller.username }}{% if seller.verified %} <span style="color:var(--vet)">✓</span>{% endif %}</div>
+          <div style="font-size:11px;color:var(--muted);">{{ seller.role }} · {{ seller.district }}</div>
+          {% if seller.rating > 0 %}
+          <div style="color:var(--harvest);font-size:11px;">{{ '★' * seller.rating|int }}{{ '☆' * (5 - seller.rating|int) }} {{ seller.rating }}</div>
+          {% endif %}
+        </div>
+      </div>
+      {% if seller.bio %}<p style="font-size:12px;color:var(--muted);line-height:1.5;">{{ seller.bio }}</p>{% endif %}
+    </div>
+    {% endif %}
+
+    <div class="card" style="background:var(--soil);border:none;color:#fff;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">💡 Buying Tips</div>
+      <div style="font-size:12px;opacity:.75;line-height:1.65;">
+        ✓ Always inspect produce before paying<br>
+        ✓ Agree on transport costs upfront<br>
+        ✓ Leave a review after purchase<br>
+        ✓ Report suspicious listings to admin
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const labels = document.querySelectorAll('.star-pick label');
+function highlightStars(n) {
+  labels.forEach((l, i) => { l.style.color = (labels.length - i <= n) ? 'var(--harvest)' : 'var(--mist)'; });
+}
+function resetStars() {
+  const checked = document.querySelector('.star-pick input:checked');
+  if (checked) highlightStars(parseInt(checked.value));
+}
+</script>
+{% endblock %}

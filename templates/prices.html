@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Price Trends — NileHarvest{% endblock %}
+{% block page_title %}📊 Crop Price Trends{% endblock %}
+{% block head %}<style>
+.price-hero{background:linear-gradient(135deg,var(--soil),#1A3A1A);border-radius:16px;padding:26px 30px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;}
+.price-hero::after{content:'📊';position:absolute;right:28px;top:50%;transform:translateY(-50%);font-size:72px;opacity:.2;}
+.crop-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.crop-tab{padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;border:1.5px solid var(--mist);background:#fff;color:var(--muted);}
+.crop-tab.on{background:var(--harvest);color:var(--soil);border-color:var(--harvest);}
+.crop-tab:hover:not(.on){border-color:var(--harvest);color:var(--harvest);}
+.chart-wrap{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--mist);margin-bottom:18px;}
+canvas{width:100%!important;height:260px!important;}
+.price-card{background:#fff;border-radius:12px;padding:16px;border:1px solid var(--mist);transition:all .2s;cursor:default;}
+.price-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.07);}
+.pc-crop{font-size:22px;margin-bottom:5px;}
+.pc-name{font-size:13px;font-weight:700;color:var(--soil);margin-bottom:2px;}
+.pc-price{font-family:'Space Mono',sans-serif;font-size:18px;font-weight:700;color:var(--red);}
+.pc-ch{font-size:11px;font-weight:700;margin-top:3px;}
+</style>{% endblock %}
+{% block content %}
+<div class="price-hero">
+  <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:5px;">30-Day Price Trends</div>
+  <p style="font-size:13px;opacity:.75;max-width:480px;">Historical price data for major Uganda crops — updated from Kampala Central Market, Owino and Nakasero markets.</p>
+</div>
+
+<!-- CROP SELECTOR -->
+<div class="crop-tabs">
+  {% for c in crops %}
+  <a href="/prices?crop={{ c }}" class="crop-tab {% if c == crop %}on{% endif %}">
+    {{ crop_emojis.get(c,'🌾') }} {{ c }}
+  </a>
+  {% endfor %}
+</div>
+
+<!-- CHART -->
+<div class="chart-wrap">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--soil);">{{ crop_emojis.get(crop,'🌾') }} {{ crop }} — 30-Day Price History</div>
+      <div style="font-size:12px;color:var(--muted);">Kampala Central Market · UGX per kg/unit</div>
+    </div>
+    {% if latest.get(crop) %}
+    <div style="text-align:right;">
+      <div style="font-family:'Space Mono',sans-serif;font-size:24px;font-weight:700;color:var(--red);">UGX {{ '{:,}'.format(latest[crop]) }}</div>
+      <div style="font-size:12px;font-weight:700;{% if changes.get(crop,0) >= 0 %}color:var(--leaf){% else %}color:var(--red){% endif %};">
+        {% if changes.get(crop,0) >= 0 %}▲{% else %}▼{% endif %} {{ changes.get(crop,0)|abs }}% vs yesterday
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <canvas id="priceChart"></canvas>
+</div>
+
+<!-- ALL CROP PRICES GRID -->
+<h2 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--soil);margin-bottom:14px;">All Crop Prices Today</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px;">
+  {% for c, price in latest.items() %}
+  <a href="/prices?crop={{ c }}" class="price-card" style="text-decoration:none;">
+    <div class="pc-crop">{{ crop_emojis.get(c,'🌾') }}</div>
+    <div class="pc-name">{{ c }}</div>
+    <div class="pc-price">UGX {{ '{:,}'.format(price) }}</div>
+    <div class="pc-ch {% if changes.get(c,0) >= 0 %}" style="color:var(--leaf)">▲ {{ changes.get(c,0) }}%{% else %}" style="color:var(--red)">▼ {{ changes.get(c,0)|abs }}%{% endif %}</div>
+  </a>
+  {% endfor %}
+</div>
+
+<!-- DATA NOTE -->
+<div style="background:#FFF8E1;border-radius:10px;padding:13px 16px;font-size:12px;color:#795548;border-left:4px solid var(--harvest);">
+  📌 <strong>Note:</strong> Prices are indicative and collected from major Uganda markets. Actual farm-gate prices may differ by 5–20% based on quality, location and season.
+  <br>To see actual listed prices from verified farmers, visit the <a href="/market" style="color:var(--leaf);font-weight:700;">Marketplace →</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+const historyData = {{ history | tojson }};
+const labels = historyData.map(d => {
+  const dt = new Date(d.date);
+  return dt.toLocaleDateString('en-UG', {month:'short', day:'numeric'});
+});
+const prices = historyData.map(d => d.price);
+const ctx = document.getElementById('priceChart').getContext('2d');
+const grad = ctx.createLinearGradient(0, 0, 0, 260);
+grad.addColorStop(0, 'rgba(212,160,23,0.3)');
+grad.addColorStop(1, 'rgba(212,160,23,0.02)');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [{
+      label: 'UGX',
+      data: prices,
+      borderColor: '#D4A017',
+      backgroundColor: grad,
+      borderWidth: 2.5,
+      pointRadius: 3,
+      pointHoverRadius: 6,
+      pointBackgroundColor: '#D4A017',
+      tension: 0.4,
+      fill: true
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => 'UGX ' + ctx.parsed.y.toLocaleString()
+        }
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 }, maxTicksLimit: 10 } },
+      y: {
+        ticks: {
+          font: { size: 10 },
+          callback: v => 'UGX ' + v.toLocaleString()
+        },
+        grid: { color: 'rgba(0,0,0,.04)' }
+      }
+    }
+  }
+});
+</script>
+{% endblock %}

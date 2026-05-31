@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}New Post — NileHarvest{% endblock %}
+{% block page_title %}Share a Post{% endblock %}
+{% block content %}
+<div style="max-width:660px;margin:0 auto;">
+<div class="card">
+  <div class="ch"><div class="ct">📸 Share with the Community</div><a href="/feed" class="btn btn-o btn-sm">← Back</a></div>
+  <form action="/post/new" method="POST" enctype="multipart/form-data">
+    {% if not user %}<div class="fg"><label>Your Name (optional)</label><input type="text" name="name" class="fi" placeholder="e.g. Okello from Gulu…"></div>{% endif %}
+    <div class="fg"><label>Category</label>
+      <select name="tag" class="fi">
+        <option value="General">💬 General</option><option value="Advice">🙋 Ask for Advice</option>
+        <option value="Yields">🌾 Show My Yields</option><option value="Veterinary">🐄 Veterinary / Animal Health</option>
+        <option value="Market">🏪 Market / Prices</option><option value="Gardening">🪴 Gardening Tips</option>
+      </select>
+    </div>
+    <div class="fg"><label>What do you want to share?</label>
+      <textarea name="content" class="fi" placeholder="Type your message… ask a question, show your harvest, share market prices, warn about disease!"></textarea>
+    </div>
+    <div class="fg"><label>Add a Photo (optional)</label>
+      <div id="dz" style="border:2px dashed var(--mist);border-radius:11px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;position:relative;">
+        <div style="font-size:32px;margin-bottom:6px" id="dz-icon">📷</div>
+        <div style="font-size:13px;font-weight:600;color:var(--muted)" id="dz-txt">Click or drag photo here</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px">JPG, PNG, GIF up to 10MB</div>
+        <input type="file" name="image" accept="image/*" id="fi" style="position:absolute;inset:0;opacity:0;cursor:pointer;" onchange="previewImg(this)">
+      </div>
+      <div id="prev" style="display:none;margin-top:9px;position:relative;">
+        <img id="psrc" src="" style="width:100%;border-radius:10px;max-height:260px;object-fit:cover;">
+        <button type="button" onclick="clearImg()" style="position:absolute;top:7px;right:7px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:13px;">×</button>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;">🌾 Share Post</button>
+  </form>
+</div>
+</div>
+<script>
+function previewImg(inp){if(inp.files&&inp.files[0]){const r=new FileReader();r.onload=e=>{document.getElementById('psrc').src=e.target.result;document.getElementById('prev').style.display='block';document.getElementById('dz-icon').textContent='✅';document.getElementById('dz-txt').textContent=inp.files[0].name;};r.readAsDataURL(inp.files[0]);}}
+function clearImg(){document.getElementById('fi').value='';document.getElementById('prev').style.display='none';document.getElementById('dz-icon').textContent='📷';document.getElementById('dz-txt').textContent='Click or drag photo here';}
+const dz=document.getElementById('dz');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.borderColor='var(--harvest)';dz.style.background='#FFFBEF';});
+dz.addEventListener('dragleave',()=>{dz.style.borderColor='var(--mist)';dz.style.background='';});
+dz.addEventListener('drop',e=>{e.preventDefault();dz.style.borderColor='var(--mist)';dz.style.background='';const inp=document.getElementById('fi');const dt=new DataTransfer();dt.items.add(e.dataTransfer.files[0]);inp.files=dt.files;previewImg(inp);});
+</script>
+{% endblock %}

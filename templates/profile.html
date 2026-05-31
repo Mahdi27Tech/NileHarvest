@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}My Profile — NileHarvest{% endblock %}
+{% block page_title %}👤 My Profile{% endblock %}
+{% block content %}
+<div class="g65">
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+        <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--sprout),var(--harvest));display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;flex-shrink:0;color:#fff;font-weight:700;">
+          {% if user.avatar %}<img src="/uploads/{{ user.avatar }}" style="width:100%;height:100%;object-fit:cover;">{% else %}{{ user.username[0] }}{% endif %}
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--soil);">{{ user.username }}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">{{ user.role }} · {{ user.district }}</div>
+          <div style="font-size:11px;color:var(--muted);">Joined {{ user.joined }}</div>
+        </div>
+      </div>
+      {% if user.bio %}<p style="font-size:13px;color:var(--text);line-height:1.6;margin-bottom:13px;">{{ user.bio }}</p>{% endif %}
+      <div style="display:flex;gap:20px;text-align:center;padding-top:13px;border-top:1px solid var(--mist);">
+        <div><div style="font-family:'Space Mono',sans-serif;font-size:22px;font-weight:700;color:var(--leaf);">{{ posts|length }}</div><div style="font-size:11px;color:var(--muted);">Posts</div></div>
+        <div><div style="font-family:'Space Mono',sans-serif;font-size:22px;font-weight:700;color:var(--red);">{{ listings|length }}</div><div style="font-size:11px;color:var(--muted);">Listings</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="ch"><div class="ct">✏️ Edit Profile</div></div>
+      <form action="/profile/edit" method="POST" enctype="multipart/form-data">
+        <div class="fg"><label>Profile Photo</label><input type="file" name="avatar" class="fi" accept="image/*"></div>
+        <div class="fg"><label>Bio</label><textarea name="bio" class="fi" placeholder="Tell the community about your farm…">{{ user.bio }}</textarea></div>
+        <div class="fg"><label>District</label><select name="district" class="fi">{% for d in districts %}<option {% if d==user.district %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></div>
+        <button type="submit" class="btn btn-p btn-sm">Save Changes</button>
+      </form>
+    </div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin-bottom:12px;color:var(--soil);">My Posts ({{ posts|length }})</h3>
+    {% for post in posts %}
+    <div class="pc"><div class="ph"><div class="pav">{{ post.username[0] }}</div>
+      <div style="flex:1"><div class="pn">{{ post.username }}</div><div class="pm">{{ post.created_at | time_ago }}</div></div>
+      <span class="tag tg">{{ post.tag }}</span></div>
+      <div class="pb">{{ post.content[:160] }}{% if post.content|length > 160 %}…{% endif %}</div>
+      <div class="pact"><span class="pa">❤️ {{ post.likes|length }}</span><span class="pa">💬 {{ post.comments|length }}</span></div>
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:32px;color:var(--muted);background:#fff;border-radius:var(--r);">
+      <div style="font-size:32px;margin-bottom:7px">📢</div>
+      No posts yet. <a href="/post/new" style="color:var(--leaf);font-weight:700;">Share your first post!</a>
+    </div>
+    {% endfor %}
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <div class="card">
+      <div class="ch"><div class="ct">🏷️ My Listings</div><a href="/market/list" class="ca">+ Add</a></div>
+      {% if listings %}
+        {% for l in listings %}
+        <div style="display:flex;align-items:center;gap:9px;padding:9px;background:var(--mist);border-radius:9px;margin-bottom:7px;">
+          <span style="font-size:22px;">{{ l.emoji }}</span>
+          <div style="flex:1;"><div style="font-size:12px;font-weight:700;color:var(--soil);">{{ l.crop }}</div>
+            <div style="font-size:10px;color:var(--muted);">{{ l.qty }} {{ l.unit }} · UGX {{ '{:,}'.format(l.price) }}/{{ l.unit }}</div></div>
+          <span class="tag tg">{{ l.status }}</span>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p style="font-size:12px;color:var(--muted);">No listings. <a href="/market/list" style="color:var(--leaf);font-weight:700;">List your produce →</a></p>
+      {% endif %}
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">⚡ Quick Links</div></div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <a href="/post/new" class="btn btn-p btn-sm" style="justify-content:center;">📸 New Post</a>
+        <a href="/market/list" class="btn btn-g btn-sm" style="justify-content:center;">🏪 List Produce</a>
+        <a href="/chat" class="btn btn-o btn-sm" style="justify-content:center;">💬 Messages</a>
+        <a href="/logout" class="btn btn-o btn-sm" style="justify-content:center;color:var(--red);">⏏ Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

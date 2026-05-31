@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Messages — NileHarvest{% endblock %}
+{% block page_title %}💬 Messages{% endblock %}
+{% block head %}<style>
+.chat-layout{display:grid;grid-template-columns:260px 1fr;height:calc(100vh - 116px);background:#fff;border-radius:var(--r);border:1px solid var(--mist);overflow:hidden;}
+.csb{border-right:1px solid var(--mist);display:flex;flex-direction:column;}
+.csb-hd{padding:14px 16px;border-bottom:1px solid var(--mist);font-size:14px;font-weight:700;color:var(--soil);display:flex;align-items:center;gap:8px;}
+.cl{overflow-y:auto;flex:1;}
+.ci2{display:flex;align-items:center;gap:9px;padding:12px 15px;cursor:pointer;transition:background .2s;text-decoration:none;border-left:3px solid transparent;}
+.ci2:hover{background:var(--mist);}
+.ci2.on{background:var(--sky);border-left-color:var(--harvest);}
+.cav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sprout),var(--harvest));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:#fff;font-weight:700;overflow:hidden;}
+.cav img{width:100%;height:100%;object-fit:cover;}
+.cn2{font-size:12px;font-weight:700;color:var(--soil);}
+.clast{font-size:10px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;}
+.ctime{font-size:9px;color:var(--muted);margin-left:auto;align-self:flex-start;margin-top:2px;}
+.users-sec{border-top:1px solid var(--mist);padding:11px 15px;max-height:220px;overflow-y:auto;}
+.us-h{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+.ur{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;cursor:pointer;text-decoration:none;transition:background .2s;}
+.ur:hover{background:var(--mist);}
+.udot{width:6px;height:6px;border-radius:50%;background:var(--sprout);flex-shrink:0;}
+.cmain{display:flex;flex-direction:column;}
+.chd{padding:13px 17px;border-bottom:1px solid var(--mist);display:flex;align-items:center;gap:11px;}
+.cmsgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:11px;}
+.mw{display:flex;gap:7px;align-items:flex-end;}
+.mw.mine{flex-direction:row-reverse;}
+.mav2{width:28px;height:28px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:700;color:var(--soil);}
+.mb{max-width:70%;padding:9px 13px;border-radius:13px;font-size:13px;line-height:1.55;}
+.mw.other .mb{background:var(--mist);color:var(--text);border-radius:3px 13px 13px 13px;}
+.mw.mine .mb{background:var(--harvest);color:var(--soil);border-radius:13px 13px 3px 13px;font-weight:500;}
+.mtime{font-size:9px;color:var(--muted);margin-top:3px;text-align:right;}
+.cinp{border-top:1px solid var(--mist);padding:13px 17px;}
+.cinp-row{display:flex;gap:9px;align-items:center;}
+.cinp-row input{flex:1;border:2px solid var(--mist);border-radius:11px;padding:10px 15px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color .2s;}
+.cinp-row input:focus{border-color:var(--harvest);}
+.csend{background:var(--harvest);color:var(--soil);border:none;border-radius:11px;width:44px;height:44px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s;flex-shrink:0;}
+.csend:hover{transform:scale(1.08);}
+.cempty{display:flex;align-items:center;justify-content:center;flex:1;flex-direction:column;color:var(--muted);}
+@media(max-width:768px){.chat-layout{grid-template-columns:1fr;}.csb{display:none;}}
+</style>{% endblock %}
+{% block content %}
+<div class="chat-layout">
+  <!-- LEFT PANEL -->
+  <div class="csb">
+    <div class="csb-hd">💬 Conversations</div>
+    <div class="cl">
+      {% if convos %}
+        {% for c in convos %}
+        <a href="/chat/{{ c.user.id }}" class="ci2 {% if active_key is defined and active_key == c.key %}on{% endif %}">
+          <div class="cav">{{ c.user.username[0] }}</div>
+          <div style="flex:1;min-width:0;">
+            <div class="cn2">{{ c.user.username.split()[0] }} {% if c.user.verified %}<span style="color:var(--vet)">✓</span>{% endif %}</div>
+            <div class="clast">{{ c.last }}</div>
+          </div>
+          <div class="ctime">{{ c.time[11:16] }}</div>
+        </a>
+        {% endfor %}
+      {% else %}
+      <div style="padding:20px 15px;color:var(--muted);font-size:12px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:7px">💬</div>
+        No conversations yet.<br>Start one below!
+      </div>
+      {% endif %}
+    </div>
+    <div class="users-sec">
+      <div class="us-h">👥 All Users — Start a Chat</div>
+      {% for u in all_users %}
+      <a href="/chat/{{ u.id }}" class="ur">
+        <div class="cav" style="width:28px;height:28px;font-size:11px;">{{ u.username[0] }}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:11px;font-weight:700;color:var(--soil);">{{ u.username.split()[0] }}{% if u.verified %} <span style="color:var(--vet)">✓</span>{% endif %}</div>
+          <div style="font-size:10px;color:var(--muted);">{{ u.role }} · {{ u.district }}</div>
+        </div>
+        <div class="udot"></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- CHAT PANEL -->
+  <div class="cmain">
+    {% if other %}
+    <div class="chd">
+      <div class="cav">{{ other.username[0] }}</div>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:var(--soil);">{{ other.username }}{% if other.verified %} <span style="color:var(--vet)">✓</span>{% endif %}</div>
+        <div style="font-size:11px;color:var(--muted);"><span style="color:var(--sprout)">●</span> {{ other.role }} · {{ other.district }}</div>
+      </div>
+      <a href="/market?district={{ other.district }}" class="btn btn-o btn-sm" style="margin-left:auto;">🏪 Their Listings</a>
+    </div>
+
+    <div class="cmsgs" id="msgs">
+      {% set my_id = user.id if user else 'anon' %}
+      {% if not messages %}
+      <div style="text-align:center;color:var(--muted);padding:28px 0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <div style="font-size:34px;margin-bottom:7px">👋</div>
+        <div style="font-size:13px;font-weight:600;">Start a conversation with {{ other.username.split()[0] }}</div>
+        <div style="font-size:11px;margin-top:3px;">Discuss a product, ask for advice, or negotiate a deal.</div>
+      </div>
+      {% endif %}
+      {% for msg in messages %}
+        {% set is_mine = (msg.from == my_id) %}
+        <div class="mw {{ 'mine' if is_mine else 'other' }}">
+          {% if not is_mine %}<div class="mav2">{{ other.username[0] }}</div>{% endif %}
+          <div>
+            <div class="mb">{{ msg.text }}</div>
+            <div class="mtime">{{ msg.time[11:16] }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="cinp">
+      {% if not user %}
+      <div style="background:var(--mist);border-radius:9px;padding:10px 14px;font-size:12px;color:var(--muted);margin-bottom:9px;text-align:center;">
+        <a href="/login" style="color:var(--leaf);font-weight:700;">Sign in</a> or
+        <a href="/guest" style="color:var(--leaf);font-weight:700;">use guest access</a> to send messages
+      </div>
+      {% endif %}
+      <form action="/chat/{{ other.id }}" method="POST" id="chat-form">
+        <div class="cinp-row">
+          <input type="text" name="text" id="msg-input" placeholder="Type a message…" autocomplete="off" {% if not user %}disabled{% endif %} required>
+          <button type="submit" class="csend" {% if not user %}disabled{% endif %}>➤</button>
+        </div>
+      </form>
+    </div>
+    {% else %}
+    <div class="cempty">
+      <div style="font-size:60px;margin-bottom:14px;opacity:.25">💬</div>
+      <div style="font-size:17px;font-weight:700;color:var(--soil);margin-bottom:5px">Your Messages</div>
+      <div style="font-size:13px;color:var(--muted);text-align:center;max-width:260px;line-height:1.6;">
+        Select someone from the list to start chatting — vets, farmers, traders and gardeners.
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+const msgs = document.getElementById('msgs');
+if (msgs) msgs.scrollTop = msgs.scrollHeight;
+
+// Auto-poll for new messages every 5s
+{% if other %}
+let msgCount = {{ messages | length }};
+setInterval(async () => {
+  const r = await fetch('/api/messages/{{ other.id }}?since=' + msgCount);
+  const data = await r.json();
+  if (data.messages && data.messages.length > 0) {
+    const myId = '{{ user.id if user else "anon" }}';
+    data.messages.forEach(msg => {
+      const isMine = msg.from === myId;
+      const wrap = document.createElement('div');
+      wrap.className = 'mw ' + (isMine ? 'mine' : 'other');
+      wrap.innerHTML = `
+        ${!isMine ? '<div class="mav2">{{ other.username[0] }}</div>' : ''}
+        <div><div class="mb">${msg.text}</div><div class="mtime">${msg.time.slice(11,16)}</div></div>
+      `;
+      msgs.appendChild(wrap);
+      msgs.scrollTop = msgs.scrollHeight;
+    });
+    msgCount = data.total;
+  }
+}, 5000);
+{% endif %}
+</script>
+{% endblock %}
